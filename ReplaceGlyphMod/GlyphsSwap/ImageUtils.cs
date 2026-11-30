@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using ReplaceGlyphMod.GlyphPath;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -25,13 +26,13 @@ public static class ImageUtils
     }
     internal static void SetInGameSprite(string spritePath, Image image, TextureSize size, bool cache)
     {
-        var sizeWidth = SwapGlyphs.SelectSizeVector(TextureSize.SMALL, true);
-        var sizeHeight = SwapGlyphs.SelectSizeVector(TextureSize.SMALL, false);
+        var sizeWidth = GlyphPathResolver.SelectSize(TextureSize.SMALL, true);
+        var sizeHeight = GlyphPathResolver.SelectSize(TextureSize.SMALL, false);
 
         SetInGameSprite(spritePath, image, sizeWidth, sizeHeight, sizeWidth / 2f, sizeHeight / 2f, cache);
     }
 
-    private static Sprite CreateSprite(string picturePath, int textureWidth, int textureHeight, float pivotX, float pivotY, bool cache)
+    public static Sprite CreateSprite(string picturePath, int textureWidth, int textureHeight, float pivotX, float pivotY, bool cache)
     {
         Sprite sprite = null;
         if (cache)

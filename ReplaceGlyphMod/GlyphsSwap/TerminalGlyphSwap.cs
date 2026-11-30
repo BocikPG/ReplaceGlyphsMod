@@ -2,6 +2,7 @@
 
 using System.Collections.Generic;
 using HarmonyLib;
+using ReplaceGlyphMod.GlyphPath;
 
 namespace ReplaceGlyphMod.GlyphSwap;
 
