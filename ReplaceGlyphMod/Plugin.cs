@@ -1,7 +1,9 @@
 ﻿using BepInEx;
 using BepInEx.Logging;
 using HarmonyLib;
+using ReplaceGlyphMod.GlyphsMeshes;
 using ReplaceGlyphMod.GlyphSwap;
+using UnityEngine;
 
 namespace ReplaceGlyphMod;
 
@@ -20,7 +22,7 @@ public class Plugin : BaseUnityPlugin
         harmony.PatchAll(typeof(TerminalLinkUIPatch).Assembly);
         harmony.PatchAll();
 
-        
+        new Glyph3DData(0, LanguageType.BARDES);
 
         gameObject.AddComponent<GlyphHandler>();
     }

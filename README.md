@@ -11,3 +11,5 @@ So I want type much - will update this when it will be ready
 I don't use AI for coding this mod. No original game code was send to LLM's.
 
 I use AI to browse the web but never copy it's suggestions, sometime using Copilot for repetitive tasks (like creating 5 similar fields).
+
+I did use AI as a teacher to guide me while creating 3D glyphs from pngs. It didn't suggest any code during writing of it.

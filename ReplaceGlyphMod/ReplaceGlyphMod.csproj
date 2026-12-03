@@ -13,6 +13,8 @@
       https://nuget.samboy.dev/v3/index.json
     </RestoreAdditionalProjectSources>
     <RootNamespace>ReplaceGlyphMod</RootNamespace>
+    <PlatformTarget>x64</PlatformTarget>
+    <Platforms>AnyCPU;x64</Platforms>
   </PropertyGroup>
 
   <ItemGroup>
@@ -20,6 +22,11 @@
     <PackageReference Include="BepInEx.Core" Version="5.*" />
     <PackageReference Include="BepInEx.PluginInfoProps" Version="2.*" />
     <PackageReference Include="UnityEngine.Modules" Version="2022.1.0" IncludeAssets="compile" />
+    <!-- 3D Glyph creation -->
+    <PackageReference Include="OpenCvSharp4" Version="4.14.0.20261127" />
+    <PackageReference Include="OpenCvSharp4.official.runtime.linux-x64" Version="4.14.0.20261127" />
+    <PackageReference Include="OpenCvSharp4.Windows" Version="4.14.0.20261127" />
+    <PackageReference Include="LibTessDotNet" Version="1.1.15" />
   </ItemGroup>
   
   <ItemGroup Condition="'$(TargetFramework.TrimEnd(`0123456789`))' == 'net'">
@@ -28,10 +35,10 @@
 
     <ItemGroup>
     <Reference Include="Assembly-CSharp">
-      <HintPath>E:\Games\Steam\steamapps\common\Chants of Sennaar\Chants Of Sennaar_Data\Managed\Assembly-CSharp.dll</HintPath>
+      <HintPath>F:\Games\Steam\steamapps\common\Chants of Sennaar\Chants Of Sennaar_Data\Managed\Assembly-CSharp.dll</HintPath>
     </Reference>
     <Reference Include="Assembly-CSharp">
-      <HintPath>E:\Games\Steam\steamapps\common\Chants of Sennaar\Chants Of Sennaar_Data\Managed\UnityEngine.UI.dll</HintPath>
+      <HintPath>F:\Games\Steam\steamapps\common\Chants of Sennaar\Chants Of Sennaar_Data\Managed\UnityEngine.UI.dll</HintPath>
     </Reference>
   </ItemGroup>
 </Project>
