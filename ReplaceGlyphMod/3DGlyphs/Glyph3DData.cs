@@ -88,7 +88,7 @@ public class Glyph3DData
 							tempBest = outer.Y;
 					}
 				}
-				sizeToAdd += tempBest * 0.5f;
+				sizeToAdd += tempBest * 0.9f;
 			}
 			else
 			{
@@ -100,7 +100,7 @@ public class Glyph3DData
 							tempBest = outer.X;
 					}
 				}
-				sizeToAdd += tempBest * 0.5f;
+				sizeToAdd += tempBest * 0.9f;
 			}
 		}
 
@@ -122,6 +122,8 @@ public class Glyph3DData
 		mesh.triangles = triangles;
 
 		mesh.RecalculateNormals();
+		mesh.RecalculateBounds();
+		mesh.RecalculateTangents();
 
 		return mesh;
 	}

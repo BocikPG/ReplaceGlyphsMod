@@ -30,6 +30,7 @@ class CutoffUIPatch
 			if(MainMenuButtonPatch.isInMenu)
 			{
 				GlyphHandler.sSingleton.Awake();
+				MainMenuButtonPatch.isInMenu = false;
 			}
 
 			var placeController = GameController.GetInstance().GetPlaceController();

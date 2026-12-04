@@ -14,7 +14,7 @@ namespace ReplaceGlyphMod.GlyphsMeshes;
 public static class Glyph3DCreateVertData
 {
 	private const double EPSILON = 0.9;
-	private const float Z_STEP = -1.5f;
+	private const float Z_STEP = 0.1f;
 
 	public static List<Region> Create(string path)
 	{
@@ -52,6 +52,7 @@ public static class Glyph3DCreateVertData
 				Cv2.FindContours(mat, out contour, out hierarchies, RetrievalModes.CComp, ContourApproximationModes.ApproxSimple);
 
 				var pictureHeight = mat.Size().Height;
+				var pictureWidth = mat.Size().Width;
 
 				for (int i = 0; i < contour.Length; i++)
 				{
@@ -61,7 +62,7 @@ public static class Glyph3DCreateVertData
 						if (outerPoints.Count == 0)
 							continue;
 
-						FlipYToMatchUnity(outerPoints, pictureHeight);
+						ConvertToUnitySpace(outerPoints, pictureWidth, pictureHeight);
 
 						List<List<Point>> holes = new();
 						var child = hierarchies[i].Child;
@@ -72,7 +73,7 @@ public static class Glyph3DCreateVertData
 							child = hierarchies[child].Next;
 							if (holePoints.Count == 0)
 								continue;
-							FlipYToMatchUnity(holePoints, pictureHeight);
+							ConvertToUnitySpace(holePoints, pictureWidth, pictureHeight);
 							holes.Add(holePoints);
 						}
 						regions.Add(new Region(i + 1, outerPoints, holes));
@@ -112,12 +113,14 @@ public static class Glyph3DCreateVertData
 		}
 	}
 
-	private static void FlipYToMatchUnity(List<Point> points, int height)
+	private static void ConvertToUnitySpace(List<Point> points, int width, int height)
 	{
 		for (int i = 0; i < points.Count; i++)
 		{
-			points[i] = new Point(points[i].X, height - 1 - points[i].Y);
+			points[i] = new Point(width - 1 - points[i].X, height - 1 - points[i].Y);
 		}
+
+		points.Reverse();
 	}
 
 	public static void Tessellate(List<Region> regions)

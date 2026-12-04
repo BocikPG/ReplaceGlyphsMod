@@ -18,7 +18,7 @@ public class Region
 	public Vector3[] Vertices = [];
 	public int[] Triangles = [];
 
-	private const float SHRINK_FACTOR = 0.005f;
+	private const float SHRINK_FACTOR = 0.001f;
 
 	public Region(int id, List<Point> outer, List<List<Point>> holes)
 	{
