@@ -1,11 +1,14 @@
 
 
 using System;
+using System.Collections;
 using System.Collections.Generic;
+using BepInEx;
 using HarmonyLib;
 using ReplaceGlyphMod.GlyphsMeshes;
 using ReplaceGlyphMod.GlyphSwap;
 using UnityEngine;
+using static BackPlateMeshes;
 
 namespace ReplaceGlyphMod;
 
@@ -59,17 +62,21 @@ class LookRunePatch
 		transform.SetParent(meshRendererOriginal.transform);
 		transform.localPosition = Vector3.zero;
 
-		ApplyChangesBasedOnLocation(transform, lookRune.gameObject.scene.name, lookRune.transform.parent.name, lookRune.name, ref mesh);
-
 		meshFilter.sharedMesh = mesh;
+
+		GlyphHandler.sSingleton.StartCoroutine(ApplyChangesBasedOnLocation(transform, lookRune.gameObject.scene.name, lookRune.transform.parent.name, lookRune.name, meshFilter, meshRenderer));
+
 		meshRenderer.enabled = true;
 		lookRune.SetFieldValue("renderMesh", meshRenderer);
 
 		Plugin.Logger.LogInfo($"LookRunePatch: Replaced mesh for {runes.Length} glyphs in language {runeLang}");
 	}
 
-	private static void ApplyChangesBasedOnLocation(Transform transform, string sceneName, string parentObjName, string objName, ref Mesh mesh)
+	private static IEnumerator ApplyChangesBasedOnLocation(Transform transform, string sceneName, string parentObjName, string objName, MeshFilter meshFilter, MeshRenderer meshRenderer)
 	{
+		var mesh = meshFilter.sharedMesh;
+
+
 		GlyphTransformationsOnLocation transformations;
 		try
 		{
@@ -78,121 +85,106 @@ class LookRunePatch
 		catch (KeyNotFoundException)
 		{
 			Plugin.Logger.LogWarning($"LookRunePatch: No transformation found for {sceneName}/{parentObjName}/{objName}");
-			return;
+			yield break;
 		}
 
-		if (transformations.ParentTransformations.Position != Vector3.zero)
-			transform.parent.localPosition = transformations.ParentTransformations.Position;
-		if (transformations.ParentTransformations.Rotation != Vector3.zero)
-			transform.parent.localRotation = Quaternion.Euler(transformations.ParentTransformations.Rotation);
-		if (transformations.ParentTransformations.Scale != Vector3.zero)
-			transform.parent.localScale = transformations.ParentTransformations.Scale;
-
+		if (transformations.ParentTransformations != null)
+			foreach (var parentTransform in transformations.ParentTransformations)
+			{
+				if (parentTransform.Position != Vector3.zero)
+					transform.parent.localPosition = parentTransform.Position;
+				if (parentTransform.Rotation != Vector3.zero)
+					transform.parent.localRotation = Quaternion.Euler(parentTransform.Rotation);
+				if (parentTransform.Scale != Vector3.zero)
+					transform.parent.localScale = parentTransform.Scale;
+			}
 
 		transform.localPosition = transformations.Position;
 		transform.localRotation = Quaternion.Euler(transformations.Rotation);
 		transform.localScale = transformations.Scale;
 
-		if (transformations.AssignMaterialFromParentsChildObjectName != null)
+		if (transformations.NameOfMaterialToAssign != null && !transformations.NameOfMaterialToAssign.IsNullOrWhiteSpace())
 		{
-			try
+			var task = MaterialsList.GetMaterialFromName(transformations.NameOfMaterialToAssign);
+			yield return new WaitUntil(() => task.IsCompleted);
+			if (!task.IsFaulted)
 			{
-				var parentChild = transform.parent.parent.Find(transformations.AssignMaterialFromParentsChildObjectName);
-				if (parentChild != null)
+				Plugin.Logger.LogInfo("result");
+				var mat = task.Result;
+				Plugin.Logger.LogInfo(mat);
+				if (mat != null)
 				{
-					var giverMeshRenderer = parentChild.GetChild(0).GetComponent<MeshRenderer>();
-					if (giverMeshRenderer != null)
-					{
-						var meshRenderer = transform.GetComponent<MeshRenderer>();
-						if (meshRenderer != null)
-						{
-							meshRenderer.material = giverMeshRenderer.material;
-							meshRenderer.materials = giverMeshRenderer.materials;
-							meshRenderer.sharedMaterials = giverMeshRenderer.sharedMaterials;
-						}
-					}
+					meshRenderer.sharedMaterial = mat;
 				}
 			}
-			catch (Exception ex)
+		}
+
+		if (transformations.BackplateMesh != null)
+		{
+			foreach (var plate in transformations.BackplateMesh)
 			{
-				Plugin.Logger.LogWarning($"LookRunePatch: Error assigning material from parent child object {transformations.AssignMaterialFromParentsChildObjectName}: {ex}");
+				if (plate.Mesh == null || plate.Mesh.vertexCount < 1)
+					continue;
+
+				Material plateMat = null;
+				if (!string.IsNullOrEmpty(plate.NameOfMaterialToAssign))
+				{
+					var task = MaterialsList.GetMaterialFromName(plate.NameOfMaterialToAssign);
+					yield return new WaitUntil(() => task.IsCompleted);
+
+					var mat = task.Result;
+					if (mat != null)
+					{
+						plateMat = mat;
+					}
+					else
+					{
+						Plugin.Logger.LogWarning($"No material {plate.NameOfMaterialToAssign} found");
+					}
+				}
+
+				AddBackplatesWithMaterial(meshFilter, meshRenderer, plate, plateMat);
+
 			}
+
 		}
 
-		if (transformations.BackplateRectMultiplayer != Vector3.zero)
-		{
-			mesh = AddBackplate(mesh, transformations.BackplateRectMultiplayer);
-		}
+		meshFilter.sharedMesh = mesh;
+
+		//Plugin.Logger.LogInfo("Coroutine Done");
 	}
 
-	private static Mesh AddBackplate(Mesh mesh, Vector3 backplateRect)
+	private static MeshRenderer AddBackplatesWithMaterial(MeshFilter filter, MeshRenderer renderer, MeshData meshData, Material material)
 	{
-		Bounds bounds = mesh.bounds;
+		var obj = new GameObject("GlyphBackplate");
+		obj.transform.SetParent(filter.transform, false);
 
-		Vector3 size = Vector3.Scale(bounds.size, backplateRect);
+		var bounds = filter.sharedMesh.bounds;
+		var target = new Vector3(bounds.center.x, bounds.center.y, bounds.min.z - meshData.Mesh.bounds.extents.z);
+		obj.transform.localPosition = target - meshData.Mesh.bounds.center + meshData.offset;
 
-		Vector3 center = new Vector3(bounds.center.x, bounds.center.y, bounds.min.z - size.z * 0.5f);
+		var newFilter = obj.AddComponent<MeshFilter>();
+		newFilter.sharedMesh = meshData.Mesh;
 
-		var output = new Mesh();
-		output.CombineMeshes(new CombineInstance[]
-		{
-			new CombineInstance { mesh = mesh, transform = Matrix4x4.identity },
-			new CombineInstance { mesh = GetCubeMesh(), transform = Matrix4x4.TRS(center, Quaternion.identity, size) }
-		}, true, true);
+		var newRenderer = obj.AddComponent<MeshRenderer>();
+		CopyMeshRendererSettings(renderer, newRenderer);
 
+		if (material != null)
+			newRenderer.sharedMaterials = new[] { material };
+		else
+			newRenderer.sharedMaterials = new[] { renderer.sharedMaterial };
 
-		mesh.RecalculateNormals();
-		mesh.RecalculateBounds();
-		mesh.RecalculateTangents();
-		return output;
+		return newRenderer;
 	}
 
-	private static Mesh _cubeMesh;
-
-	private static Mesh GetCubeMesh()
+	private static async void AssignSharedMaterial(MeshRenderer meshRenderer, MeshData backplateMesh)
 	{
-		if (_cubeMesh != null)
-			return _cubeMesh;
+		int length = meshRenderer.sharedMaterials.Length;
+		var sharedMaterials = new Material[length + 1];
 
-		Mesh mesh = new Mesh();
-
-		Vector3[] vertices = new Vector3[8]
-		{
-			new Vector3 (-0.5f, -0.5f, -0.5f),
-			new Vector3 (0.5f, -0.5f, -0.5f),
-			new Vector3 (0.5f, 0.5f, -0.5f),
-			new Vector3 (-0.5f, 0.5f, -0.5f),
-			new Vector3 (-0.5f, 0.5f, 0.5f),
-			new Vector3 (0.5f, 0.5f, 0.5f),
-			new Vector3 (0.5f, -0.5f, 0.5f),
-			new Vector3 (-0.5f, -0.5f, 0.5f)
-		};
-
-		int[] triangles = new int[36]
-		{
-			0, 2, 1, //face front
-			0, 3, 2,
-			2, 3, 4, //face top
-			2, 4, 5,
-			1, 2, 5, //face right
-			1, 5, 6,
-			0, 7, 4, //face left
-			0, 4, 3,
-			5, 4, 7, //face back
-			5, 7, 6,
-			0, 6, 7, //face bottom
-			0, 1, 6
-		};
-
-		mesh.vertices = vertices;
-		mesh.triangles = triangles;
-		mesh.RecalculateNormals();
-		mesh.RecalculateBounds();
-		mesh.RecalculateTangents();
-
-		_cubeMesh = mesh;
-		return _cubeMesh;
-
+		meshRenderer.sharedMaterials.CopyTo(sharedMaterials, 0);
+		sharedMaterials[length] = await MaterialsList.GetMaterialFromName(backplateMesh.NameOfMaterialToAssign);
+		meshRenderer.sharedMaterials = sharedMaterials;
 	}
 
 	private static void CopyMeshRendererSettings(MeshRenderer meshRendererOriginal, MeshRenderer meshRenderer)

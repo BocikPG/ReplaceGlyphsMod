@@ -4,6 +4,7 @@ using System;
 using HarmonyLib;
 using ReplaceGlyphMod;
 using ReplaceGlyphMod.GlyphSwap;
+using UnityEngine;
 
 namespace ReplaceGlyphMod;
 
@@ -27,7 +28,7 @@ class CutoffUIPatch
 	{
 		if (_placeIsLoading)
 		{
-			if(MainMenuButtonPatch.isInMenu)
+			if (MainMenuButtonPatch.isInMenu)
 			{
 				GlyphHandler.sSingleton.Awake();
 				MainMenuButtonPatch.isInMenu = false;
@@ -42,7 +43,6 @@ class CutoffUIPatch
 
 				OnNewPlace?.Invoke(null, null);
 			}
-
 		}
 	}
 }
