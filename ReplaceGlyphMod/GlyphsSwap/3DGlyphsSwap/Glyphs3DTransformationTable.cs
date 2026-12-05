@@ -42,14 +42,14 @@ public static class Glyphs3DTransformationTable
 					{
 						{
 							"runes_1", new GlyphTransformationsOnLocation(
-								new Vector3(-0.2871f, 0.06f, 0.0564f), 		//position
+								new Vector3(-0.2871f, 0.06f, 0.0524f), 		//position
 								new Vector3(0f, 0f, 0f), 		//rotation
 								new Vector3(1f, 1f, 0.01f)  		//scale
 								)
 						},
 						{
 							"runes_2", new GlyphTransformationsOnLocation(
-								new Vector3(-0.2671f, -0.3f, 0.0564f), 	//position
+								new Vector3(-0.2671f, -0.3f, 0.0524f), 	//position
 								new Vector3(0f, 0f, 0f), 	//rotation
 								new Vector3(1f, 1f, 0.01f)	//scale
 							)
@@ -66,8 +66,8 @@ public static class Glyphs3DTransformationTable
 					{
 						{
 							"runes", new GlyphTransformationsOnLocation(
-								new Vector3(-0.2446f, 1.4627f, 0.0264f), 		//position
-								new Vector3(0, 0, 355f), 		//rotation
+								new Vector3(-0.2446f, 1.4627f, 0.0254f), 		//position
+								new Vector3(356.3998f, 0.6f, 355.0f), 		//rotation
 								new Vector3(0.48f, 0.48f, 0.01f)  		//scale
 								)
 						}
@@ -115,6 +115,64 @@ public static class Glyphs3DTransformationTable
 								)
 						}
 					}
+				},
+				{
+					"A_I_BasRelief3", new Dictionary<string, GlyphTransformationsOnLocation>()
+					{
+						{
+							"runes_1", new GlyphTransformationsOnLocation(
+								new Vector3(0.62f, -0.76f, 0.09f), 		//position
+								new Vector3(0, 0, 0), 		//rotation
+								new Vector3(3.5f, 3.5f, 1.6f)  		//scale
+								)
+						},
+						{
+							"runes_2", new GlyphTransformationsOnLocation(
+								new Vector3(-0.78f, -0.76f, 0.09f), 		//position
+								new Vector3(0, 0, 0), 		//rotation
+								new Vector3(3.5f, 3.5f, 1.6f),  		//scale
+								"runes_1" // assign material from runes_1
+								)
+						}
+					}
+				},
+				{
+					"A_I_BasRelief4", new Dictionary<string, GlyphTransformationsOnLocation>()
+					{
+						{
+							"runes_1", new GlyphTransformationsOnLocation(
+								new Vector3(-0.64f, -0.47f, 0.06f), 		//position
+								new Vector3(0, 0, 0), 		//rotation
+								new Vector3(3.5f, 3.5f, 1.6f)  		//scale
+								)
+						},
+						{
+							"runes_2", new GlyphTransformationsOnLocation(
+								new Vector3(-2.12f, 1.75f, -0.01f), 		//position
+								new Vector3(0, 0, 0), 		//rotation
+								new Vector3(6.6f, 6.6f, 1.6f)  		//scale
+								)
+						},
+						{
+							"runes_3", new GlyphTransformationsOnLocation(
+								new Vector3(-1.59f, -0.47f, 0.06f), 		//position
+								new Vector3(0, 0, 0), 		//rotation
+								new Vector3(3.5f, 3.5f, 1.6f)  		//scale
+								)
+						}
+					}
+				},
+				{
+					"A_I_BasRelief5", new Dictionary<string, GlyphTransformationsOnLocation>()
+					{
+						{
+							"runes", new GlyphTransformationsOnLocation(
+								new Vector3(-1.189f, -0.456f, 0.045f), 		//position
+								new Vector3(0, 0, 0), 		//rotation
+								new Vector3(3.5f, 3.5f, 1.6f)  		//scale
+								)
+						}
+					}
 				}
 			}
 		}
@@ -130,6 +188,7 @@ public struct GlyphTransformationsOnLocation
 	public Vector3 Rotation;
 	public Vector3 Scale;
 	public ParentObjectTransformations ParentTransformations;
+	public string AssignMaterialFromParentsChildObjectName;
 
 	public GlyphTransformationsOnLocation(Vector3 position, Vector3 rotation, Vector3 scale)
 	{
@@ -144,6 +203,22 @@ public struct GlyphTransformationsOnLocation
 		Rotation = rotation;
 		Scale = scale;
 		ParentTransformations = parentTransformations;
+	}
+	public GlyphTransformationsOnLocation(Vector3 position, Vector3 rotation, Vector3 scale, string assignMaterialFromParentsChildObjectName)
+	{
+		Position = position;
+		Rotation = rotation;
+		Scale = scale;
+		AssignMaterialFromParentsChildObjectName = assignMaterialFromParentsChildObjectName;
+	}
+
+	public GlyphTransformationsOnLocation(Vector3 position, Vector3 rotation, Vector3 scale, ParentObjectTransformations parentTransformations, string assignMaterialFromParentsChildObjectName)
+	{
+		Position = position;
+		Rotation = rotation;
+		Scale = scale;
+		ParentTransformations = parentTransformations;
+		AssignMaterialFromParentsChildObjectName = assignMaterialFromParentsChildObjectName;
 	}
 
 }

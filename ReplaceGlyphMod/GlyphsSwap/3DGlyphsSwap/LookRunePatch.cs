@@ -90,10 +90,38 @@ class LookRunePatch
 		transform.localPosition = transformations.Position;
 		transform.localRotation = Quaternion.Euler(transformations.Rotation);
 		transform.localScale = transformations.Scale;
+
+		if (transformations.AssignMaterialFromParentsChildObjectName != null)
+		{
+			try
+			{
+				var parentChild = transform.parent.parent.Find(transformations.AssignMaterialFromParentsChildObjectName);
+				if (parentChild != null)
+				{
+					var giverMeshRenderer = parentChild.GetChild(0).GetComponent<MeshRenderer>();
+					if (giverMeshRenderer != null)
+					{
+						var meshRenderer = transform.GetComponent<MeshRenderer>();
+						if (meshRenderer != null)
+						{
+							meshRenderer.material = giverMeshRenderer.material;
+							meshRenderer.materials = giverMeshRenderer.materials;
+							meshRenderer.sharedMaterials = giverMeshRenderer.sharedMaterials;
+						}
+					}
+				}
+			}
+			catch (Exception ex)
+			{
+				Plugin.Logger.LogWarning($"LookRunePatch: Error assigning material from parent child object {transformations.AssignMaterialFromParentsChildObjectName}: {ex}");
+			}
+		}
 	}
 
 	private static void CopyMeshRendererSettings(MeshRenderer meshRendererOriginal, MeshRenderer meshRenderer)
 	{
+		meshRenderer.material = meshRendererOriginal.material;
+		meshRenderer.materials = meshRendererOriginal.materials;
 		meshRenderer.sharedMaterials = meshRendererOriginal.sharedMaterials;
 		meshRenderer.shadowCastingMode = meshRendererOriginal.shadowCastingMode;
 		meshRenderer.receiveShadows = meshRendererOriginal.receiveShadows;

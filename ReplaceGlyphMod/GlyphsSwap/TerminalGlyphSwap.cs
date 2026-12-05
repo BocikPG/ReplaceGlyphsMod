@@ -35,12 +35,12 @@ public class TerminalLinkUIPatch
 
 				for (int j = 0; j < blackRunes.Count; j++)
 				{
-					Plugin.Logger.LogInfo("Black rune swapped: " + terminalDef.speechs[i].runesA[j]);
+					//Plugin.Logger.LogInfo("Black rune swapped: " + terminalDef.speechs[i].runesA[j]);
 					SwapGlyphs.SwapGlyph(terminalDef.speechs[i].runesA[j], langTypeLeft, blackRunes[j].runeImg, TextureSize.LARGE, true);
 				}
 				for (int j = 0; j < whiteRunes.Count; j++)
 				{
-					Plugin.Logger.LogInfo("White rune swapped: " + terminalDef.speechs[i].runesA[j]);
+					//Plugin.Logger.LogInfo("White rune swapped: " + terminalDef.speechs[i].runesA[j]);
 					SwapGlyphs.SwapGlyph(terminalDef.speechs[i].runesB[j], langTypeRight, whiteRunes[j].runeImg, TextureSize.SMALL, true);
 				}
 			}
@@ -53,17 +53,17 @@ public class TerminalLinkUIPatch
 
 				for (int j = 0; j < blackRunes.Count; j++)
 				{
-					Plugin.Logger.LogInfo("Black rune swapped: " + terminalDef.speechs[i].runesA[j]);
+					//Plugin.Logger.LogInfo("Black rune swapped: " + terminalDef.speechs[i].runesA[j]);
 					SwapGlyphs.SwapGlyph(terminalDef.speechs[i].runesB[j], langTypeRight, blackRunes[j].runeImg, TextureSize.LARGE, true);
 				}
 				for (int j = 0; j < whiteRunes.Count; j++)
 				{
-					Plugin.Logger.LogInfo("White rune swapped: " + terminalDef.speechs[i].runesA[j]);
+					//Plugin.Logger.LogInfo("White rune swapped: " + terminalDef.speechs[i].runesA[j]);
 					SwapGlyphs.SwapGlyph(terminalDef.speechs[i].runesA[j], langTypeLeft, whiteRunes[j].runeImg, TextureSize.SMALL, true);
 				}
 			}
 
-			Plugin.Logger.LogInfo("Swapped terminal sprites for speech:" + i);
+			//Plugin.Logger.LogInfo("Swapped terminal sprites for speech:" + i);
 		}
 	}
 }
