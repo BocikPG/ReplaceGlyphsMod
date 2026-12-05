@@ -66,7 +66,7 @@ public class Glyph3DData
 			return null;
 		if (glyphsToMerge.Count == 1)
 		{
-			return glyphsToMerge[0].Mesh;
+			return UnityEngine.Object.Instantiate(glyphsToMerge[0].Mesh);
 		}
 
 		CombineInstance[] toCombine = new CombineInstance[glyphsToMerge.Count];

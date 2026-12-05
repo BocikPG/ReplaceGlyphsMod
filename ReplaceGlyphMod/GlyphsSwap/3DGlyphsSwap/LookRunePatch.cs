@@ -52,21 +52,23 @@ class LookRunePatch
 		CopyMeshRendererSettings(meshRendererOriginal, meshRenderer);
 		//UnityEngine.Object.Destroy(meshRendererOriginal); //TODO: remove after collection transformation table
 
-		meshFilter.sharedMesh = Glyph3DData.CombineGlyphsToMesh(glyphs, Vector3.zero, runeLang == LanguageType.GUERRIERS ? true : false);
-		meshRenderer.enabled = true;
-		lookRune.SetFieldValue("renderMesh", meshRenderer);
+		var mesh = Glyph3DData.CombineGlyphsToMesh(glyphs, Vector3.zero, runeLang == LanguageType.GUERRIERS ? true : false);
 
 		var transform = gameObject.transform;
 
 		transform.SetParent(meshRendererOriginal.transform);
 		transform.localPosition = Vector3.zero;
 
-		TransformGlyphsBasedOnLocation(transform, lookRune.gameObject.scene.name, lookRune.transform.parent.name, lookRune.name);
+		ApplyChangesBasedOnLocation(transform, lookRune.gameObject.scene.name, lookRune.transform.parent.name, lookRune.name, ref mesh);
+
+		meshFilter.sharedMesh = mesh;
+		meshRenderer.enabled = true;
+		lookRune.SetFieldValue("renderMesh", meshRenderer);
 
 		Plugin.Logger.LogInfo($"LookRunePatch: Replaced mesh for {runes.Length} glyphs in language {runeLang}");
 	}
 
-	private static void TransformGlyphsBasedOnLocation(Transform transform, string sceneName, string parentObjName, string objName)
+	private static void ApplyChangesBasedOnLocation(Transform transform, string sceneName, string parentObjName, string objName, ref Mesh mesh)
 	{
 		GlyphTransformationsOnLocation transformations;
 		try
@@ -116,6 +118,81 @@ class LookRunePatch
 				Plugin.Logger.LogWarning($"LookRunePatch: Error assigning material from parent child object {transformations.AssignMaterialFromParentsChildObjectName}: {ex}");
 			}
 		}
+
+		if (transformations.BackplateRectMultiplayer != Vector3.zero)
+		{
+			mesh = AddBackplate(mesh, transformations.BackplateRectMultiplayer);
+		}
+	}
+
+	private static Mesh AddBackplate(Mesh mesh, Vector3 backplateRect)
+	{
+		Bounds bounds = mesh.bounds;
+
+		Vector3 size = Vector3.Scale(bounds.size, backplateRect);
+
+		Vector3 center = new Vector3(bounds.center.x, bounds.center.y, bounds.min.z - size.z * 0.5f);
+
+		var output = new Mesh();
+		output.CombineMeshes(new CombineInstance[]
+		{
+			new CombineInstance { mesh = mesh, transform = Matrix4x4.identity },
+			new CombineInstance { mesh = GetCubeMesh(), transform = Matrix4x4.TRS(center, Quaternion.identity, size) }
+		}, true, true);
+
+
+		mesh.RecalculateNormals();
+		mesh.RecalculateBounds();
+		mesh.RecalculateTangents();
+		return output;
+	}
+
+	private static Mesh _cubeMesh;
+
+	private static Mesh GetCubeMesh()
+	{
+		if (_cubeMesh != null)
+			return _cubeMesh;
+
+		Mesh mesh = new Mesh();
+
+		Vector3[] vertices = new Vector3[8]
+		{
+			new Vector3 (-0.5f, -0.5f, -0.5f),
+			new Vector3 (0.5f, -0.5f, -0.5f),
+			new Vector3 (0.5f, 0.5f, -0.5f),
+			new Vector3 (-0.5f, 0.5f, -0.5f),
+			new Vector3 (-0.5f, 0.5f, 0.5f),
+			new Vector3 (0.5f, 0.5f, 0.5f),
+			new Vector3 (0.5f, -0.5f, 0.5f),
+			new Vector3 (-0.5f, -0.5f, 0.5f)
+		};
+
+		int[] triangles = new int[36]
+		{
+			0, 2, 1, //face front
+			0, 3, 2,
+			2, 3, 4, //face top
+			2, 4, 5,
+			1, 2, 5, //face right
+			1, 5, 6,
+			0, 7, 4, //face left
+			0, 4, 3,
+			5, 4, 7, //face back
+			5, 7, 6,
+			0, 6, 7, //face bottom
+			0, 1, 6
+		};
+
+		mesh.vertices = vertices;
+		mesh.triangles = triangles;
+		mesh.RecalculateNormals();
+		mesh.RecalculateBounds();
+		mesh.RecalculateTangents();
+
+		_cubeMesh = mesh;
+		return _cubeMesh;
+
 	}
 
 	private static void CopyMeshRendererSettings(MeshRenderer meshRendererOriginal, MeshRenderer meshRenderer)

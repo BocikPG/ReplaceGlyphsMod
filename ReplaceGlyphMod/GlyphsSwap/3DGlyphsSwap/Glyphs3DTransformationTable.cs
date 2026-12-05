@@ -175,6 +175,80 @@ public static class Glyphs3DTransformationTable
 					}
 				}
 			}
+		},
+		{
+			"A09_ZoomCartes", new Dictionary<string, Dictionary<string, GlyphTransformationsOnLocation>>()
+			{
+				{
+					"Carte_Face_Devot", new Dictionary<string, GlyphTransformationsOnLocation>()
+					{
+						{
+							"runes_devot", new GlyphTransformationsOnLocation(
+								new Vector3(-0.025f, 0.0032f, 0.09323f), 		//position
+								new Vector3(270f, 0, 0), 		//rotation
+								new Vector3(0.2f, 0.2f, 0.05f),  		//scale
+								new Vector3(4f, 1f, 0.01f) // backplate rect multiplier //TODO: make this screen based not glyph based
+								)
+						}
+					}
+				},
+				{
+					"Carte_Face_Dieu", new Dictionary<string, GlyphTransformationsOnLocation>()
+					{
+						{
+							"runes_dieu", new GlyphTransformationsOnLocation(
+								new Vector3(-0.025f, 0.0032f, 0.09323f), 		//position
+								new Vector3(270f, 0, 0), 		//rotation
+								new Vector3(0.2f, 0.2f, 0.05f),  		//scale
+								new Vector3(4f, 1f, 0.01f) // backplate rect multiplier //TODO: make this screen based not glyph based
+								)
+						}
+					}
+				},
+				{
+					"Carte_Face_Guerrier", new Dictionary<string, GlyphTransformationsOnLocation>()
+					{
+						{
+							"runes_guerrier", new GlyphTransformationsOnLocation(
+								new Vector3(-0.025f, 0.0032f, 0.09323f), 		//position
+								new Vector3(270f, 0, 0), 		//rotation
+								new Vector3(0.2f, 0.2f, 0.05f),  		//scale
+								new Vector3(4f, 1f, 0.01f) // backplate rect multiplier //TODO: make this screen based not glyph based
+								)
+						}
+					}
+				},
+				{
+					"Carte_Face_Homme", new Dictionary<string, GlyphTransformationsOnLocation>()
+					{
+						{
+							"runes_homme", new GlyphTransformationsOnLocation(
+								new Vector3(-0.025f, 0.0032f, 0.09323f), 		//position
+								new Vector3(270f, 0, 0), 		//rotation
+								new Vector3(0.2f, 0.2f, 0.05f),  		//scale
+								new Vector3(4f, 1f, 0.01f) // backplate rect multiplier //TODO: make this screen based not glyph based
+								)
+						}
+					}
+				}
+			}
+		},
+		{
+			"A10_Esplanade", new Dictionary<string, Dictionary<string, GlyphTransformationsOnLocation>>()
+			{
+				{
+					"A_070_Porte_Abbaye_Runes", new Dictionary<string, GlyphTransformationsOnLocation>()
+					{
+						{
+							"runes", new GlyphTransformationsOnLocation(
+								new Vector3(-3.5564f, 5.2318f, -0.4018f), 		//position
+								new Vector3(0, 0, 0), 		//rotation
+								new Vector3(12f, 12f, 2f)  		//scale
+								)
+						}
+					}
+				}
+			}
 		}
 	};
 
@@ -189,6 +263,7 @@ public struct GlyphTransformationsOnLocation
 	public Vector3 Scale;
 	public ParentObjectTransformations ParentTransformations;
 	public string AssignMaterialFromParentsChildObjectName;
+	public Vector3 BackplateRectMultiplayer;
 
 	public GlyphTransformationsOnLocation(Vector3 position, Vector3 rotation, Vector3 scale)
 	{
@@ -221,6 +296,25 @@ public struct GlyphTransformationsOnLocation
 		AssignMaterialFromParentsChildObjectName = assignMaterialFromParentsChildObjectName;
 	}
 
+	public GlyphTransformationsOnLocation(Vector3 position, Vector3 rotation, Vector3 scale, ParentObjectTransformations parentTransformations, string assignMaterialFromParentsChildObjectName, Vector4 backplateRect)
+	{
+		Position = position;
+		Rotation = rotation;
+		Scale = scale;
+		ParentTransformations = parentTransformations;
+		AssignMaterialFromParentsChildObjectName = assignMaterialFromParentsChildObjectName;
+		BackplateRectMultiplayer = backplateRect;
+	}
+
+	public GlyphTransformationsOnLocation(Vector3 position, Vector3 rotation, Vector3 scale, Vector4 backplateRect)
+	{
+		Position = position;
+		Rotation = rotation;
+		Scale = scale;
+		ParentTransformations = new ParentObjectTransformations(Vector3.zero, Vector3.zero, Vector3.zero);
+		AssignMaterialFromParentsChildObjectName = null;
+		BackplateRectMultiplayer = backplateRect;
+	}
 }
 
 public struct ParentObjectTransformations
