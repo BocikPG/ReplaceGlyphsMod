@@ -3,6 +3,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using ReplaceGlyphMod.GlyphPath;
 using ReplaceGlyphMod.GlyphsMeshes;
 using UnityEngine;
 
@@ -19,6 +20,7 @@ public class GlyphHandler : MonoBehaviour
     public JournalLanguageUI AlchemistLanguage;
     public JournalLanguageUI AnchoritesLanguage;
     public Dictionary<LanguageType, Dictionary<int, Glyph3DData>> Glyphs3DStorage;
+    public Dictionary<string, Glyph3DData> SpecialShapesStorage;
 
     public static GlyphHandler sSingleton;
 
@@ -43,6 +45,7 @@ public class GlyphHandler : MonoBehaviour
         SwapAllGlyphs();
 
         Create3DGlyphsStorage();
+        CreateSpecialShapesStorage();
 
     }
 
@@ -66,6 +69,19 @@ public class GlyphHandler : MonoBehaviour
             { LanguageType.BARDES, Create3DGlyphsStorageList(BardLanguage.keys) },
             { LanguageType.ALCHIMISTES, Create3DGlyphsStorageList(AlchemistLanguage.keys) },
             { LanguageType.RECLUS, Create3DGlyphsStorageList(AnchoritesLanguage.keys) }
+        };
+    }
+
+    private void CreateSpecialShapesStorage()
+    {
+        SpecialShapesStorage = new()
+        {
+            {
+                "CoatOfArms", new Glyph3DData(GlyphPathResolver.GetSpecialSpritePath("CoatOfArms"))
+            },
+            {
+                "Plaque", new Glyph3DData(GlyphPathResolver.GetSpecialSpritePath("Plaque"))
+            },
         };
     }
 

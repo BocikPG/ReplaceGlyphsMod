@@ -55,16 +55,12 @@ class LookRunePatch
 		CopyMeshRendererSettings(meshRendererOriginal, meshRenderer);
 		//UnityEngine.Object.Destroy(meshRendererOriginal); //TODO: remove after collection transformation table
 
-		var mesh = Glyph3DData.CombineGlyphsToMesh(glyphs, Vector3.zero, runeLang == LanguageType.GUERRIERS ? true : false);
-
 		var transform = gameObject.transform;
 
 		transform.SetParent(meshRendererOriginal.transform);
 		transform.localPosition = Vector3.zero;
 
-		meshFilter.sharedMesh = mesh;
-
-		GlyphHandler.sSingleton.StartCoroutine(ApplyChangesBasedOnLocation(transform, lookRune.gameObject.scene.name, lookRune.transform.parent.name, lookRune.name, meshFilter, meshRenderer));
+		GlyphHandler.sSingleton.StartCoroutine(ApplyChangesBasedOnLocation(transform, lookRune.gameObject.scene.name, lookRune.transform.parent.name, lookRune.name, glyphs, meshFilter, meshRenderer));
 
 		meshRenderer.enabled = true;
 		lookRune.SetFieldValue("renderMesh", meshRenderer);
@@ -72,10 +68,8 @@ class LookRunePatch
 		Plugin.Logger.LogInfo($"LookRunePatch: Replaced mesh for {runes.Length} glyphs in language {runeLang}");
 	}
 
-	private static IEnumerator ApplyChangesBasedOnLocation(Transform transform, string sceneName, string parentObjName, string objName, MeshFilter meshFilter, MeshRenderer meshRenderer)
+	private static IEnumerator ApplyChangesBasedOnLocation(Transform transform, string sceneName, string parentObjName, string objName, List<Glyph3DData> glyphs, MeshFilter meshFilter, MeshRenderer meshRenderer)
 	{
-		var mesh = meshFilter.sharedMesh;
-
 
 		GlyphTransformationsOnLocation transformations;
 		try
@@ -85,19 +79,73 @@ class LookRunePatch
 		catch (KeyNotFoundException)
 		{
 			Plugin.Logger.LogWarning($"LookRunePatch: No transformation found for {sceneName}/{parentObjName}/{objName}");
+			meshFilter.sharedMesh = Glyph3DData.CombineGlyphsToMesh(glyphs, Vector3.zero, false); //to allow placing in world during development
 			yield break;
 		}
 
-		if (transformations.ParentTransformations != null)
-			foreach (var parentTransform in transformations.ParentTransformations)
+		var mesh = Glyph3DData.CombineGlyphsToMesh(glyphs, Vector3.zero, transformations.AreGlyphsVertical);
+		meshFilter.sharedMesh = mesh;
+
+		if (transformations.RelatedTransformations != null)
+		{
+			foreach (var related in transformations.RelatedTransformations)
 			{
-				if (parentTransform.Position != Vector3.zero)
-					transform.parent.localPosition = parentTransform.Position;
-				if (parentTransform.Rotation != Vector3.zero)
-					transform.parent.localRotation = Quaternion.Euler(parentTransform.Rotation);
-				if (parentTransform.Scale != Vector3.zero)
-					transform.parent.localScale = parentTransform.Scale;
+				if (String.IsNullOrEmpty(related.Path))
+					continue;
+
+				Plugin.Logger.LogInfo($"handling related. Path:{related.Path}");
+
+				var targetTransform = transform;
+
+				var splitted = related.Path.Split('/');
+				try
+				{
+					foreach (var split in splitted) //getting targetTransform from path
+					{
+						if (split == "p")
+							targetTransform = targetTransform.parent;
+						else if (split.StartsWith("c"))
+						{
+							var sp = split.Split('.');
+							if (int.TryParse(sp[1], out var index))
+							{
+								targetTransform = targetTransform.GetChild(index);
+							}
+							else
+								Plugin.Logger.LogError($"Typo in path - {sp[1]} is not a number - which was expected after child. Phrase: {split}");
+						}
+						else
+							Plugin.Logger.LogError($"Typo in path - Fix it before moving forward. Word: {split}");
+					}
+				}
+				catch (Exception ex)
+				{
+					Plugin.Logger.LogError("Didn't found target in given path\n" + ex);
+					continue;
+				}
+				Plugin.Logger.LogInfo($"Target acquired. Name:{targetTransform.name}");
+
+				if (related.Position != Vector3.zero)
+					targetTransform.localPosition = related.Position;
+				if (related.Rotation != Vector3.zero)
+					targetTransform.localRotation = Quaternion.Euler(related.Rotation);
+				if (related.Scale != Vector3.zero)
+					targetTransform.localScale = related.Scale;
+
+				var meshRend = targetTransform.GetComponentInChildren<MeshRenderer>();
+				var meshFil = targetTransform.GetComponentInChildren<MeshFilter>();
+
+				if (related.DisableMeshRenderer)
+				{
+					if (meshRend != null)
+						meshRend.forceRenderingOff = true;
+				}
+
+				//Plugin.Logger.LogInfo($"Mesh. MeshData?:{related.MeshData.Length}");
+				yield return ApplyMeshData(related.MeshData, targetTransform, glyphs, transformations.AreGlyphsVertical, meshRend, meshFil);
+
 			}
+		}
 
 		transform.localPosition = transformations.Position;
 		transform.localRotation = Quaternion.Euler(transformations.Rotation);
@@ -119,60 +167,99 @@ class LookRunePatch
 			}
 		}
 
-		if (transformations.BackplateMesh != null)
-		{
-			foreach (var plate in transformations.BackplateMesh)
-			{
-				if (plate.Mesh == null || plate.Mesh.vertexCount < 1)
-					continue;
+		Plugin.Logger.LogInfo("apply");
 
-				Material plateMat = null;
-				if (!string.IsNullOrEmpty(plate.NameOfMaterialToAssign))
+		yield return ApplyMeshData(transformations.BackplateMesh, transform, glyphs, transformations.AreGlyphsVertical, meshRenderer, meshFilter);
+
+
+		//Plugin.Logger.LogInfo("Coroutine Done");
+	}
+
+	private static IEnumerator ApplyMeshData(MeshData[] meshData, Transform parentTransform, List<Glyph3DData> glyphs, bool areGlyphsVertical, MeshRenderer meshRenderer = null, MeshFilter meshFilter = null)
+	{
+		if (meshData != null)
+		{
+			foreach (var mini in meshData)
+			{
+				Material miniMaterial = null;
+				if (!string.IsNullOrEmpty(mini.NameOfMaterialToAssign))
 				{
-					var task = MaterialsList.GetMaterialFromName(plate.NameOfMaterialToAssign);
+					var task = MaterialsList.GetMaterialFromName(mini.NameOfMaterialToAssign);
 					yield return new WaitUntil(() => task.IsCompleted);
 
 					var mat = task.Result;
 					if (mat != null)
 					{
-						plateMat = mat;
+						miniMaterial = mat;
 					}
 					else
 					{
-						Plugin.Logger.LogWarning($"No material {plate.NameOfMaterialToAssign} found");
+						Plugin.Logger.LogWarning($"No material {mini.NameOfMaterialToAssign} found");
 					}
 				}
 
-				AddBackplatesWithMaterial(meshFilter, meshRenderer, plate, plateMat);
+				AddMeshOnNewGOWithMaterial(parentTransform, mini, miniMaterial, glyphs, areGlyphsVertical, meshRenderer, meshFilter);
 
 			}
-
 		}
-
-		meshFilter.sharedMesh = mesh;
-
-		//Plugin.Logger.LogInfo("Coroutine Done");
 	}
 
-	private static MeshRenderer AddBackplatesWithMaterial(MeshFilter filter, MeshRenderer renderer, MeshData meshData, Material material)
+	private static MeshRenderer AddMeshOnNewGOWithMaterial(Transform parentTransform, MeshData meshData, Material material, List<Glyph3DData> glyphs, bool areGlyphsVertical, MeshRenderer renderer = null, MeshFilter filter = null)
 	{
-		var obj = new GameObject("GlyphBackplate");
-		obj.transform.SetParent(filter.transform, false);
+		var obj = new GameObject("GlyphSubMesh");
+		obj.transform.SetParent(parentTransform, false);
 
-		var bounds = filter.sharedMesh.bounds;
-		var target = new Vector3(bounds.center.x, bounds.center.y, bounds.min.z - meshData.Mesh.bounds.extents.z);
-		obj.transform.localPosition = target - meshData.Mesh.bounds.center + meshData.offset;
+		Plugin.Logger.LogInfo($"Created GlyphSubMesh in {parentTransform.name}");
+
+		var position = meshData.offset;
+		if (filter != null && filter.sharedMesh != null)
+		{
+			if (meshData.Mesh != null)
+			{
+				var bounds = filter.sharedMesh.bounds;
+				var target = new Vector3(bounds.center.x, bounds.center.y, bounds.min.z - meshData.Mesh.bounds.extents.z);
+				position = target - meshData.Mesh.bounds.center + meshData.offset;
+			}
+		}
+		obj.transform.localPosition = position;
+
+		Plugin.Logger.LogInfo($"after position get");
+
 
 		var newFilter = obj.AddComponent<MeshFilter>();
-		newFilter.sharedMesh = meshData.Mesh;
+		if (meshData.IsMeshACutout)
+		{
+			if (meshData.CutoutBase == null)
+			{
+				Plugin.Logger.LogError("IsMeshACutout is true, but CutoutBase is empty - FIX! " + parentTransform.parent.name);
+				return null;
+			}
+			newFilter.sharedMesh = CutOutMeshes.Create(meshData.CutoutBase, glyphs, areGlyphsVertical);
+		}
+		else
+		{
+			if (meshData.Mesh == null || meshData.Mesh.vertexCount < 1)
+			{
+				Plugin.Logger.LogError("IsMeshACutout is false, but Mesh is empty - FIX! " + parentTransform.parent.name);
+				return null;
+			}
+			newFilter.sharedMesh = meshData.Mesh;
+		}
+		Plugin.Logger.LogInfo($"after newMeshFIlter");
 
 		var newRenderer = obj.AddComponent<MeshRenderer>();
-		CopyMeshRendererSettings(renderer, newRenderer);
+		if (renderer != null)
+			CopyMeshRendererSettings(renderer, newRenderer);
 
 		if (material != null)
 			newRenderer.sharedMaterials = new[] { material };
 		else
-			newRenderer.sharedMaterials = new[] { renderer.sharedMaterial };
+		{
+			if (renderer != null)
+				newRenderer.sharedMaterials = new[] { renderer.sharedMaterial };
+		}
+
+		newRenderer.enabled = true;
 
 		return newRenderer;
 	}

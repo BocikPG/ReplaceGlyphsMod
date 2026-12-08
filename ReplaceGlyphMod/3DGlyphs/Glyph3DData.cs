@@ -60,6 +60,42 @@ public class Glyph3DData
 
 	}
 
+	public Glyph3DData(string path)
+	{
+		GlyphID = 0;
+		LangType = LanguageType.DEVOTS; //just to prevent crashes (maybe)
+
+		if (!IsRegionUpToDate)
+		{
+			Regions = Glyph3DCreateVertData.Create(path);
+			if (Regions != null)
+			{
+				try
+				{
+					_pictureCreationTimestamp = File.GetCreationTimeUtc(path);
+				}
+				catch (Exception ex) { Plugin.Logger.LogError("Caching creation time failed\n" + ex); }
+			}
+		}
+
+		if (Regions != null)
+		{
+			Mesh = CreateMesh();
+			Plugin.Logger.LogInfo($"Created mesh for glyph in path: {path}");
+		}
+	}
+
+	public Glyph3DData(List<Region> regions)
+	{
+		GlyphID = 0;
+		LangType = LanguageType.DEVOTS; //just to prevent crashes (maybe)
+		Regions = new();
+		foreach(var region in regions)
+		{
+			Regions.Add(new Region(region));
+		}
+	}
+
 	public static Mesh CombineGlyphsToMesh(List<Glyph3DData> glyphsToMerge, Vector3 additionalOffset, bool isVertical = false)
 	{
 		if (glyphsToMerge.Count < 1)
@@ -77,30 +113,13 @@ public class Glyph3DData
 			toCombine[i].mesh = glyphsToMerge[i].Mesh;
 			toCombine[i].transform = Matrix4x4.Translate(additionalOffset + (isVertical ? new Vector3(0, sizeToAdd, 0) : new Vector3(sizeToAdd, 0, 0)));
 
-			float tempBest = 0;
 			if (isVertical)
 			{
-				foreach (var region in glyphsToMerge[i].Regions)
-				{
-					foreach (var outer in region.OuterVec3)
-					{
-						if (outer.Y > tempBest)
-							tempBest = outer.Y;
-					}
-				}
-				sizeToAdd += tempBest * 0.9f;
+				sizeToAdd += glyphsToMerge[i].Mesh.bounds.max.y * 0.9f;
 			}
 			else
 			{
-				foreach (var region in glyphsToMerge[i].Regions)
-				{
-					foreach (var outer in region.OuterVec3)
-					{
-						if (outer.X > tempBest)
-							tempBest = outer.X;
-					}
-				}
-				sizeToAdd += tempBest * 0.9f;
+				sizeToAdd += glyphsToMerge[i].Mesh.bounds.max.x * 0.9f;
 			}
 		}
 
@@ -110,7 +129,7 @@ public class Glyph3DData
 		return mesh;
 	}
 
-	private Mesh CreateMesh()
+	public Mesh CreateMesh()
 	{
 		Mesh mesh = new();
 

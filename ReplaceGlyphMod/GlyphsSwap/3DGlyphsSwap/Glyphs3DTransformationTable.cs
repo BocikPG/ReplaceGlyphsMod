@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using ReplaceGlyphMod.GlyphSwap;
 using UnityEngine;
 using static BackPlateMeshes;
 
@@ -245,6 +246,79 @@ public static class Glyphs3DTransformationTable
 					}
 				}
 			}
+		},
+		{
+			"A21_Echoppes", new Dictionary<string, Dictionary<string, GlyphTransformationsOnLocation>>()
+			{
+				{
+					"A_095_Enseigne_Lutherie", new Dictionary<string, GlyphTransformationsOnLocation>()
+					{
+						{
+							"A_095_rune_instrument", new GlyphTransformationsOnLocation {
+								Position = new Vector3(0f, -0.14f, 0.23f), 		//position
+								Rotation = new Vector3(0, 90, 0), 		//rotation
+								Scale = new Vector3(0.65f, 0.65f, 0.1f),  		//scale
+								AreGlyphsVertical = true,
+								RelatedTransformations =
+								[
+									new RelatedObjectTransformations
+									{
+										Path = "p/p/c.0",
+										DisableMeshRenderer = true,
+										Position = new Vector3(-0.16f, 0, 3.73f),
+										Scale = new Vector3(3,3,3),
+										MeshData =
+										[
+											new MeshData
+											{
+												CutoutBase = GlyphHandler.sSingleton.SpecialShapesStorage["CoatOfArms"],
+												IsMeshACutout = true,
+												NameOfMaterialToAssign = "DecorsCombined"
+											}
+										]
+									}
+								]
+							}
+						}
+					}
+				},
+				{
+					"A_097_Mur_Serrurerie", new Dictionary<string, GlyphTransformationsOnLocation>()
+					{
+						{
+							"A_097_rune_cle", new GlyphTransformationsOnLocation {
+								Position = new Vector3(0f, 0f, -0.47f), 		//position
+								Rotation = new Vector3(0, 90, 0), 		//rotation
+								Scale = new Vector3(1f, 1f, 1f),  		//scale
+							}
+						}
+					}
+				},
+				{
+					"A_098_Enseigne_Potier", new Dictionary<string, GlyphTransformationsOnLocation>()
+					{
+						{
+							"A_098_rune_pot", new GlyphTransformationsOnLocation {
+								Position = new Vector3(0f, 0f, -0.47f), 		//position
+								Rotation = new Vector3(0, 90, 0), 		//rotation
+								Scale = new Vector3(1f, 1f, 1f),  		//scale
+							}
+						}
+					}
+				},
+				{
+					"A_110_Enseigne_Potions", new Dictionary<string, GlyphTransformationsOnLocation>()
+					{
+						{
+							"A_110_runes", new GlyphTransformationsOnLocation {
+								Position = new Vector3(-2.8f, -1.3f, -0.2f), 		//position
+								Rotation = new Vector3(0, 0, 0), 		//rotation
+								Scale = new Vector3(10f, 10f, 3f),  		//scale
+							}
+						}
+					}
+				},
+			}
 		}
 	};
 
@@ -257,19 +331,21 @@ public struct GlyphTransformationsOnLocation
 	public Vector3 Position;
 	public Vector3 Rotation;
 	public Vector3 Scale;
-	public RelatedObjectTransformations[] ParentTransformations;
+	public RelatedObjectTransformations[] RelatedTransformations;
 	public string NameOfMaterialToAssign;
+	public bool AreGlyphsVertical; // default false
 	public MeshData[] BackplateMesh;
 
 }
 
 public struct RelatedObjectTransformations
 {
-	public string path; // path to the related object, e.g., "parent/parent/child(nameOfChild)/child(nameOfChild2)"
+	public string Path; // path to the related object, e.g., "p/p/c.indexOfChild/c.2" - "p" is for parent, "c" is for child, indexOfChild is and int
 	public Vector3 Position;
 	public Vector3 Rotation;
 	public Vector3 Scale;
+	public bool DisableMeshRenderer;
 	public string NameOfMaterialToAssign;
-	public MeshData[] BackplateMesh;
+	public MeshData[] MeshData;
 
 }

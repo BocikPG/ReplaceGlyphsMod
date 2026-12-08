@@ -123,7 +123,7 @@ public static class Glyph3DCreateVertData
 		points.Reverse();
 	}
 
-	public static void Tessellate(List<Region> regions)
+	public static void Tessellate(List<Region> regions, WindingRule windingRule = WindingRule.NonZero)
 	{
 		// --------- DEBUG VIEW -----------------
 		// using (Mat draw = new Mat(252 * 10, 252 * 10, MatType.CV_8UC3, new Scalar(0, 0, 0)))
@@ -139,7 +139,7 @@ public static class Glyph3DCreateVertData
 				tess.AddContour(ListVec3ToVertex(hole), ContourOrientation.Original);
 			}
 
-			tess.Tessellate(WindingRule.NonZero, ElementType.Polygons, 3);
+			tess.Tessellate(windingRule, ElementType.Polygons, 3);
 
 			region.Vertices = new Vector3[tess.VertexCount];
 			region.Triangles = new int[tess.ElementCount * 3];
@@ -185,7 +185,7 @@ public static class Glyph3DCreateVertData
 		}
 	}
 
-	private static void CreateBackPlate(List<Region> regions, float zStep)
+	public static void CreateBackPlate(List<Region> regions, float zStep)
 	{
 		if (zStep == 0)
 			return;
@@ -241,7 +241,7 @@ public static class Glyph3DCreateVertData
 		}
 	}
 
-	private static void CreateWalls(List<Region> regions, float zStep)
+	public static void CreateWalls(List<Region> regions, float zStep)
 	{
 		if (zStep == 0)
 			return;

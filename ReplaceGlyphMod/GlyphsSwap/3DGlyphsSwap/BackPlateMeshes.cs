@@ -1,18 +1,21 @@
 using System;
 using System.Collections.Generic;
+using ReplaceGlyphMod.GlyphsMeshes;
 using UnityEngine;
 
 public static class BackPlateMeshes
 {
 	public static readonly MeshData CardBackplateMesh = new MeshData
 	{
-		Mesh = CreateQuadMesh(0.17f, 0.058f, 0.01f),
-		NameOfMaterialToAssign = "Claret" //TODO: replace this color
+		Mesh = CreateQuadMesh(0.17f, 0.055f, 0.01f),
+		NameOfMaterialToAssign = "DecorsCombined" //TODO: replace this color
 	};
 
 	public struct MeshData
 	{
-		public Mesh Mesh;
+		public Mesh Mesh; // used only if(IsMeshACutout == false)
+		public Glyph3DData CutoutBase; // used only if(IsMeshACutout == true)
+		public bool IsMeshACutout; // if yes then mesh is specialBase and glyphs are taken from current location
 		public string NameOfMaterialToAssign;
 		public Vector3 offset;
 	}

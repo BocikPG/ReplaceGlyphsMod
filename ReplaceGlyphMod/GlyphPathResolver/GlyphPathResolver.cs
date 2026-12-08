@@ -8,6 +8,7 @@ public static class GlyphPathResolver
 {
 	private const string MOD_PATH = "ReplaceGlyphMod";
 	private const string DATA_PACK_PATH = "DataPack";
+	private const string SPECIAL_SHAPES_PATH = "SpecialShapes";
 	private const string DEVOTEES_FOLDER = "Devotee";
 	private const string WARRIORS_FOLDER = "Warrior";
 	private const string BARDS_FOLDER = "Bard";
@@ -37,6 +38,11 @@ public static class GlyphPathResolver
 	public static string GetSpritePath(string runeId, LanguageType languageType, TextureSize size, long seed = 100) //TODO: seed changes
 	{
 		return Path.Combine(Paths.PluginPath, MOD_PATH, DATA_PACK_PATH, seed.ToString(), SelectFolder(languageType), SelectSizePath(size), runeId + ".png");
+	}
+
+	public static string GetSpecialSpritePath(string shapeName)
+	{
+		return Path.Combine(Paths.PluginPath, MOD_PATH, SPECIAL_SHAPES_PATH, shapeName + ".png");
 	}
 
 

@@ -24,7 +24,7 @@ public class MaterialsList
 			}
 		},
 		{
-			"Claret", new MaterialSource {
+			"DecorsCombined", new MaterialSource {
 				MaterialName = "DecorsCombinedMat",
 				Level = LevelType.ABBAYE,
 				LevelId = 8
