@@ -13,9 +13,9 @@ public static class BackPlateMeshes
 
 	public struct MeshData
 	{
-		public Mesh Mesh; // used only if(IsMeshACutout == false)
-		public Glyph3DData CutoutBase; // used only if(IsMeshACutout == true)
-		public bool IsMeshACutout; // if yes then mesh is specialBase and glyphs are taken from current location
+		public Mesh Mesh; 				// used only if(IsMeshACutout == false)
+		public Glyph3DData CutoutBase; 	// used only if(IsMeshACutout == true)
+		public bool IsMeshACutout; 		// if yes then mesh is specialBase and glyphs are taken from current location
 		public string NameOfMaterialToAssign;
 		public Vector3 offset;
 	}

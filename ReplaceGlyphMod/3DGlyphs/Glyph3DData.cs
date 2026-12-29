@@ -90,7 +90,7 @@ public class Glyph3DData
 		GlyphID = 0;
 		LangType = LanguageType.DEVOTS; //just to prevent crashes (maybe)
 		Regions = new();
-		foreach(var region in regions)
+		foreach (var region in regions)
 		{
 			Regions.Add(new Region(region));
 		}
@@ -113,14 +113,7 @@ public class Glyph3DData
 			toCombine[i].mesh = glyphsToMerge[i].Mesh;
 			toCombine[i].transform = Matrix4x4.Translate(additionalOffset + (isVertical ? new Vector3(0, sizeToAdd, 0) : new Vector3(sizeToAdd, 0, 0)));
 
-			if (isVertical)
-			{
-				sizeToAdd += glyphsToMerge[i].Mesh.bounds.max.y * 0.9f;
-			}
-			else
-			{
-				sizeToAdd += glyphsToMerge[i].Mesh.bounds.max.x * 0.9f;
-			}
+			sizeToAdd += (isVertical ? glyphsToMerge[i].Mesh.bounds.size.y : glyphsToMerge[i].Mesh.bounds.size.x) * CutOutMeshes.PART_OF_GLYPH_SIZE_FOR_GAP;
 		}
 
 		var mesh = new Mesh();

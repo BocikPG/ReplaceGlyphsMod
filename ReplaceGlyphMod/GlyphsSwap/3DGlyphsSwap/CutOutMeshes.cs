@@ -8,57 +8,30 @@ using UnityEngine;
 public static class CutOutMeshes
 {
 	private const float Z_STEP = 0.1f;
+	public const float PART_OF_GLYPH_SIZE_FOR_GAP = 1.3f;
 
 	public static Mesh Create(Glyph3DData specialBase, List<Glyph3DData> glyphs, bool areGlyphsVertical)
 	{
 		var glyphData = new Glyph3DData(specialBase.Regions);
 		glyphData.Regions.RemoveAll(r => r.Id <= 0);
 
-		foreach (var outer in glyphData.Regions[0].OuterVec3)
-		{
-			Plugin.Logger.LogInfo($"Outer base start point: {outer}");
-		}
-		foreach (var outer in glyphData.Regions[0].HolesVec3)
-		{
-			Plugin.Logger.LogInfo($"Hole base start point{outer}");
-		}
-
 		var center = specialBase.Mesh.bounds.center;
 
 		float maxPhraseSize = 0;
 		for (int i = 0; i < glyphs.Count; i++)
 		{
-			if (areGlyphsVertical)
-				maxPhraseSize += glyphs[i].Mesh.bounds.max.y * 0.9f;
-			else
-				maxPhraseSize += glyphs[i].Mesh.bounds.max.x * 0.9f;
-
-			if (i < glyphs.Count - 1)
-			{
-				if (areGlyphsVertical)
-					maxPhraseSize += glyphs[i].Mesh.bounds.max.y * (1f - 0.9f);
-				else
-					maxPhraseSize += glyphs[i].Mesh.bounds.max.x * (1f - 0.9f);
-			}
+			maxPhraseSize += (areGlyphsVertical ? glyphs[i].Mesh.bounds.size.y : glyphs[i].Mesh.bounds.size.x) * PART_OF_GLYPH_SIZE_FOR_GAP;
 		}
 
-		float cursor = 0;
-		if (areGlyphsVertical)
-			cursor = center.y - maxPhraseSize * 0.5f;
-		else
-			cursor = center.x - maxPhraseSize * 0.5f;
+		maxPhraseSize -= (areGlyphsVertical ? glyphs[glyphs.Count -1].Mesh.bounds.size.y : glyphs[glyphs.Count -1].Mesh.bounds.size.x) * (PART_OF_GLYPH_SIZE_FOR_GAP - 1f);
 
+		float cursor = 0;
+		cursor = (areGlyphsVertical ? center.y : center.x) - maxPhraseSize * 0.5f;
 
 		for (int i = 0; i < glyphs.Count; i++)
 		{
 			var bounds = glyphs[i].Mesh.bounds;
-
-			Vector2 shift;
-
-			if (areGlyphsVertical)
-				shift = new(center.x - bounds.center.x, cursor - bounds.min.y);
-			else
-				shift = new(cursor - bounds.min.x, center.y - bounds.center.y);
+			Vector2 shift = areGlyphsVertical ? new(center.x - bounds.center.x, cursor - bounds.min.y) : new(cursor - bounds.min.x, center.y - bounds.center.y);
 
 			foreach (var region in glyphs[i].Regions)
 			{
@@ -73,7 +46,7 @@ public static class CutOutMeshes
 
 			}
 
-			cursor += (areGlyphsVertical ? bounds.size.y : bounds.size.x) * 0.9f;
+			cursor += (areGlyphsVertical ? bounds.size.y : bounds.size.x) * PART_OF_GLYPH_SIZE_FOR_GAP;
 		}
 
 		foreach (var outer in glyphData.Regions[0].OuterVec3)
