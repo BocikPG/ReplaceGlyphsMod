@@ -107,13 +107,17 @@ public class Glyph3DData
 
 		CombineInstance[] toCombine = new CombineInstance[glyphsToMerge.Count];
 
-		float sizeToAdd = 0;
+		float cursor = 0;
 		for (int i = 0; i < glyphsToMerge.Count; i++)
 		{
-			toCombine[i].mesh = glyphsToMerge[i].Mesh;
-			toCombine[i].transform = Matrix4x4.Translate(additionalOffset + (isVertical ? new Vector3(0, sizeToAdd, 0) : new Vector3(sizeToAdd, 0, 0)));
+			var bounds = glyphsToMerge[i].Mesh.bounds;
+			float min = isVertical ? bounds.min.y : bounds.min.x;
+			float size = isVertical ? bounds.size.y : bounds.size.x;
 
-			sizeToAdd += (isVertical ? glyphsToMerge[i].Mesh.bounds.size.y : glyphsToMerge[i].Mesh.bounds.size.x) * CutOutMeshes.PART_OF_GLYPH_SIZE_FOR_GAP;
+			toCombine[i].mesh = glyphsToMerge[i].Mesh;
+			toCombine[i].transform = Matrix4x4.Translate(isVertical ? new Vector3(0, cursor - min, 0) : new Vector3(cursor - min, 0, 0));
+
+			cursor += (isVertical ? additionalOffset.y : additionalOffset.x) + size * CutOutMeshes.PART_OF_GLYPH_SIZE_FOR_GAP;
 		}
 
 		var mesh = new Mesh();

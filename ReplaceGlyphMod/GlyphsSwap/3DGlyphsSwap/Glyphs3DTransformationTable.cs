@@ -46,9 +46,9 @@ public static class Glyphs3DTransformationTable
 						},
 						{
 							"runes_2", new GlyphTransformationsOnLocation {
-								Position = new Vector3(-0.2671f, -0.3f, 0.0524f), 	//position
-								Rotation = new Vector3(0f, 0f, 0f), 	//rotation
-								Scale = new Vector3(1f, 1f, 0.01f)	//scale
+								Position = new Vector3(-0.2671f, -0.3f, 0.0524f),
+								Rotation = new Vector3(0f, 0f, 0f),
+								Scale = new Vector3(1f, 1f, 0.01f)
 							}
 						}
 					}
@@ -80,16 +80,16 @@ public static class Glyphs3DTransformationTable
 					{
 						{
 							"runes_1", new GlyphTransformationsOnLocation {
-								Position = new Vector3(-0.21f, -0.33f, 0.23f), 		//position
-								Rotation = new Vector3(0, 0, 0), 		//rotation
-								Scale = new Vector3(2.5f, 3f, 1.6f)  		//scale
+								Position = new Vector3(0.1664f, -0.4f, 0.23f),
+								Rotation = new Vector3(0, 0, 0),
+								Scale = new Vector3(3.5f, 3.5f, 1.6f)
 							}
 						},
 						{
 							"runes_2", new GlyphTransformationsOnLocation {
-								Position = new Vector3(-2.71f, -0.33f, 0.23f), 		//position
-								Rotation = new Vector3(0, 0, 0), 		//rotation
-								Scale = new Vector3(3f, 3f, 1.6f)  		//scale
+								Position = new Vector3(-2.2809f, -0.4f, 0.23f),
+								Rotation = new Vector3(0, 0, 0),
+								Scale = new Vector3(3.5f, 3.5f, 1.6f)
 							}
 						}
 					}
@@ -99,16 +99,17 @@ public static class Glyphs3DTransformationTable
 					{
 						{
 							"runes_1", new GlyphTransformationsOnLocation {
-								Position = new Vector3(-1.22f, -0.45f, 0.07f), 		//position
-								Rotation = new Vector3(0, 0, 0), 		//rotation
-								Scale = new Vector3(3.5f, 3.5f, 1.6f)  		//scale
+								Position = new Vector3(-0.7f, -0.51f, 0.07f),
+								Rotation = new Vector3(0, 0, 0),
+								Scale = new Vector3(4f, 4f, 1.6f),
+								AdditionalOffsetBetweenGlyphs = new Vector3(0.03f,0f,0f)
 							}
 						},
 						{
 							"runes_2", new GlyphTransformationsOnLocation {
-								Position = new Vector3(-0.97f, 1.27f, 0.15f), 		//position
-								Rotation = new Vector3(0, 0, 0), 		//rotation
-								Scale = new Vector3(7.5f, 7.5f, 3f)  		//scale
+								Position = new Vector3(-0.97f, 1.27f, 0.15f),
+								Rotation = new Vector3(0, 0, 0),
+								Scale = new Vector3(7.5f, 7.5f, 3f)
 							}
 						}
 					}
@@ -118,16 +119,16 @@ public static class Glyphs3DTransformationTable
 					{
 						{
 							"runes_1", new GlyphTransformationsOnLocation {
-								Position = new Vector3(0.62f, -0.76f, 0.09f), 		//position
-								Rotation = new Vector3(0, 0, 0), 		//rotation
-								Scale = new Vector3(3.5f, 3.5f, 1.6f)  		//scale
+								Position = new Vector3(1.22f, -0.76f, 0.09f),
+								Rotation = new Vector3(0, 0, 0),
+								Scale = new Vector3(3.5f, 3.5f, 1.6f)
 							}
 						},
 						{
 							"runes_2", new GlyphTransformationsOnLocation {
-								Position = new Vector3(-0.78f, -0.76f, 0.09f), 		//position
-								Rotation = new Vector3(0, 0, 0), 		//rotation
-								Scale = new Vector3(3.5f, 3.5f, 1.6f),  		//scale
+								Position = new Vector3(-0.68f, -0.76f, 0.09f),
+								Rotation = new Vector3(0, 0, 0),
+								Scale = new Vector3(3.5f, 3.5f, 1.6f),
 								NameOfMaterialToAssign = "Gallery_Yellow" // assign material
 							}
 						}
@@ -138,23 +139,23 @@ public static class Glyphs3DTransformationTable
 					{
 						{
 							"runes_1", new GlyphTransformationsOnLocation {
-								Position = new Vector3(-0.64f, -0.47f, 0.06f), 		//position
-								Rotation = new Vector3(0, 0, 0), 		//rotation
-								Scale = new Vector3(3.5f, 3.5f, 1.6f)  		//scale
+								Position = new Vector3(-0.34f, -0.47f, 0.06f),
+								Rotation = new Vector3(0, 0, 0),
+								Scale = new Vector3(3.5f, 3.5f, 1.6f)
 							}
 						},
 						{
 							"runes_2", new GlyphTransformationsOnLocation {
-								Position = new Vector3(-2.12f, 1.75f, -0.01f), 		//position
-								Rotation = new Vector3(0, 0, 0), 		//rotation
-								Scale = new Vector3(6.6f, 6.6f, 1.6f)  		//scale
+								Position = new Vector3(-2.12f, 1.75f, -0.01f),
+								Rotation = new Vector3(0, 0, 0),
+								Scale = new Vector3(6.6f, 6.6f, 1.6f)
 							}
 						},
 						{
 							"runes_3", new GlyphTransformationsOnLocation {
-								Position = new Vector3(-1.59f, -0.47f, 0.06f), 		//position
-								Rotation = new Vector3(0, 0, 0), 		//rotation
-								Scale = new Vector3(3.5f, 3.5f, 1.6f)  		//scale
+								Position = new Vector3(-1.59f, -0.47f, 0.06f),
+								Rotation = new Vector3(0, 0, 0),
+								Scale = new Vector3(3.5f, 3.5f, 1.6f)
 							}
 						}
 					}
@@ -164,9 +165,10 @@ public static class Glyphs3DTransformationTable
 					{
 						{
 							"runes", new GlyphTransformationsOnLocation{
-								Position = new Vector3(-1.189f, -0.456f, 0.045f), 		//position
-								Rotation = new Vector3(0, 0, 0), 		//rotation
-								Scale = new Vector3(3.5f, 3.5f, 1.6f)  		//scale
+								Position = new Vector3(-0.909f, -0.516f, 0.045f),
+								Rotation = new Vector3(0, 0, 0),
+								Scale = new Vector3(4f, 4f, 1.6f),
+								AdditionalOffsetBetweenGlyphs = new Vector3(0.02f,0f,0f)
 							}
 						}
 					}
@@ -181,9 +183,9 @@ public static class Glyphs3DTransformationTable
 					{
 						{
 							"runes_devot", new GlyphTransformationsOnLocation {
-								Position = new Vector3(-0.025f, 0.0032f, 0.09323f), 		//position
-								Rotation = new Vector3(270f, 0, 0), 		//rotation
-								Scale = new Vector3(0.2f, 0.2f, 0.05f),  		//scale
+								Position = new Vector3(-0.025f, 0.0032f, 0.09323f),
+								Rotation = new Vector3(270f, 0, 0),
+								Scale = new Vector3(0.2f, 0.2f, 0.05f),
 								BackplateMesh = new MeshData[] { BackPlateMeshes.CardBackplateMesh }
 							}
 						}
@@ -194,9 +196,9 @@ public static class Glyphs3DTransformationTable
 					{
 						{
 							"runes_dieu", new GlyphTransformationsOnLocation {
-								Position = new Vector3(-0.025f, 0.0032f, 0.09323f), 		//position
-								Rotation = new Vector3(270f, 0, 0), 		//rotation
-								Scale = new Vector3(0.2f, 0.2f, 0.05f),  		//scale
+								Position = new Vector3(-0.025f, 0.0032f, 0.09323f),
+								Rotation = new Vector3(270f, 0, 0),
+								Scale = new Vector3(0.2f, 0.2f, 0.05f),
 								BackplateMesh = new MeshData[] { BackPlateMeshes.CardBackplateMesh }
 							}
 						}
@@ -207,9 +209,9 @@ public static class Glyphs3DTransformationTable
 					{
 						{
 							"runes_guerrier", new GlyphTransformationsOnLocation {
-								Position = new Vector3(-0.025f, 0.0032f, 0.09323f), 		//position
-								Rotation = new Vector3(270f, 0, 0), 		//rotation
-								Scale = new Vector3(0.2f, 0.2f, 0.05f),  		//scale
+								Position = new Vector3(-0.025f, 0.0032f, 0.09323f),
+								Rotation = new Vector3(270f, 0, 0),
+								Scale = new Vector3(0.2f, 0.2f, 0.05f),
 								BackplateMesh = new MeshData[] { BackPlateMeshes.CardBackplateMesh }
 							}
 						}
@@ -220,9 +222,9 @@ public static class Glyphs3DTransformationTable
 					{
 						{
 							"runes_homme", new GlyphTransformationsOnLocation {
-								Position = new Vector3(-0.025f, 0.0032f, 0.09323f), 		//position
-								Rotation = new Vector3(270f, 0, 0), 		//rotation
-								Scale = new Vector3(0.2f, 0.2f, 0.05f),  		//scale
+								Position = new Vector3(-0.025f, 0.0032f, 0.09323f),
+								Rotation = new Vector3(270f, 0, 0),
+								Scale = new Vector3(0.2f, 0.2f, 0.05f),
 								BackplateMesh = new MeshData[] { BackPlateMeshes.CardBackplateMesh }
 							}
 						}
@@ -238,9 +240,9 @@ public static class Glyphs3DTransformationTable
 					{
 						{
 							"runes", new GlyphTransformationsOnLocation {
-								Position = new Vector3(-3.5564f, 5.2318f, -0.4018f), 		//position
-								Rotation = new Vector3(0, 0, 0), 		//rotation
-								Scale = new Vector3(12f, 12f, 2f),  		//scale
+								Position = new Vector3(-3.5564f, 5.2318f, -0.4018f),
+								Rotation = new Vector3(0, 0, 0),
+								Scale = new Vector3(12f, 12f, 2f),
 							}
 						}
 					}
@@ -255,10 +257,11 @@ public static class Glyphs3DTransformationTable
 					{
 						{
 							"A_095_rune_instrument", new GlyphTransformationsOnLocation {
-								Position = new Vector3(0f, -0.14f, 0.23f), 		//position
-								Rotation = new Vector3(0, 90, 0), 		//rotation
-								Scale = new Vector3(0.65f, 0.65f, 0.1f),  		//scale
+								Position = new Vector3(0.0042f, -0.0913f, 0.23f),
+								Rotation = new Vector3(0, 90, 0),
+								Scale = new Vector3(0.65f, 0.65f, 0.01f),
 								AreGlyphsVertical = true,
+								DisableMeshRenderer = true,
 								RelatedTransformations =
 								[
 									new RelatedObjectTransformations
@@ -300,9 +303,22 @@ public static class Glyphs3DTransformationTable
 					{
 						{
 							"A_097_rune_cle", new GlyphTransformationsOnLocation {
-								Position = new Vector3(0f, 0f, -0.47f), 		//position
-								Rotation = new Vector3(0, 90, 0), 		//rotation
-								Scale = new Vector3(1f, 1f, 1f),  		//scale
+								Position = new Vector3(-3.4113f, -0.8182f, -0.0936f),
+								Rotation = new Vector3(0, 0, 0),
+								Scale = new Vector3(13f, 13f, 1f),
+								NameOfMaterialToAssign = "DecorsCombined",
+								Colors = SideColors.Uniform(ColorsList.Devotee_Bordo),
+								BackplateMesh =
+								[
+									new MeshData
+									{
+										Mesh = BackPlateMeshes.CreateQuadMesh(1,1),
+										NameOfMaterialToAssign = "DecorsCombined",
+										Colors = SideColors.Uniform(ColorsList.Devotee_BrightYellow),
+										Position = new(0.0964f, 0.13f, 0.09f),
+										Scale = new(0.18f,0.08f,0.5f)
+									},
+								]
 							}
 						}
 					}
@@ -312,9 +328,40 @@ public static class Glyphs3DTransformationTable
 					{
 						{
 							"A_098_rune_pot", new GlyphTransformationsOnLocation {
-								Position = new Vector3(0f, 0f, -0.47f), 		//position
-								Rotation = new Vector3(0, 90, 0), 		//rotation
-								Scale = new Vector3(1f, 1f, 1f),  		//scale
+								Position = new Vector3(-1.021f, -1.11f, 0.098f),
+								Rotation = new Vector3(0, 0, 0),
+								Scale = new Vector3(9f, 9f, 1f),
+								NameOfMaterialToAssign = "DecorsCombined",
+								Colors = SideColors.Uniform(ColorsList.Devotee_BrightYellow),
+								UseVisibleMeshRendererSettings = true,
+								BackplateMesh =
+								[
+									new MeshData
+									{
+										Mesh = GlyphHandler.sSingleton.SpecialShapesStorage["Plaque"].Mesh,
+										NameOfMaterialToAssign = "DecorsCombined",
+										Colors = SideColors.Uniform(ColorsList.Devotee_Orange),
+										Position = new(-0.0354f, 0.064f, -0.0255f),
+										Scale = new(0.19f,0.33f,0.7f),
+										UseVisibleMeshRendererSettings = true
+									},
+									new MeshData
+									{
+										Mesh = GlyphHandler.sSingleton.SpecialShapesStorage["Plaque"].Mesh,
+										NameOfMaterialToAssign = "DecorsCombined",
+										Colors = SideColors.Uniform(ColorsList.Devotee_BrightYellow),
+										Position = new(-0.0469f, 0.0501f, -0.1025f),
+										Scale = new(0.205f,0.39f,0.7f),
+										UseVisibleMeshRendererSettings = true
+									}
+								],
+								RelatedTransformations = new RelatedObjectTransformations[] {
+									new RelatedObjectTransformations() {
+										Path = "p/p/c.0",
+										DisableMeshRenderer = true
+
+									}
+								}
 							}
 						}
 					}
@@ -324,15 +371,94 @@ public static class Glyphs3DTransformationTable
 					{
 						{
 							"A_110_runes", new GlyphTransformationsOnLocation {
-								Position = new Vector3(-2.8f, -1.3f, -0.2f), 		//position
-								Rotation = new Vector3(0, 0, 0), 		//rotation
-								Scale = new Vector3(10f, 10f, 3f),  		//scale
+								Position = new Vector3(-1.9513f, -1.3f, -0.2f),
+								Rotation = new Vector3(0, 0, 0),
+								Scale = new Vector3(10f, 10f, 3f),
 							}
 						}
 					}
 				},
 			}
-		}
+		},
+		{
+			"A20_Carrefour", new Dictionary<string, Dictionary<string, GlyphTransformationsOnLocation>>()
+			{
+				{
+					"A_088_Panneau_Directions", new Dictionary<string, GlyphTransformationsOnLocation>()
+					{
+						{
+							"A_088_rune_eglise", new GlyphTransformationsOnLocation {
+								Position = new Vector3(-0.0439f, 0.155f, 0.2955f),
+								Rotation = new Vector3(0, 0, 0),
+								Scale = new Vector3(0.25f, 0.25f, 0.25f),
+								NameOfMaterialToAssign = "DecorsCombined",
+								Colors = SideColors.Uniform(ColorsList.Devotee_Orange),
+								UseVisibleMeshRendererSettings = true,
+								BackplateMesh = new MeshData[] {BackPlateMeshes.CarrefourBackplateMesh}
+							}
+						},
+						{
+							"A_088_rune_jardin", new GlyphTransformationsOnLocation {
+								Position = new Vector3(-0.0218f, 0.1542f, 0.2955f),
+								Rotation = new Vector3(0, 0, 0),
+								Scale = new Vector3(0.25f, 0.25f, 0.25f),
+								NameOfMaterialToAssign = "DecorsCombined",
+								Colors = SideColors.Uniform(ColorsList.Devotee_Orange),
+								UseVisibleMeshRendererSettings = true,
+								BackplateMesh = new MeshData[] {BackPlateMeshes.CarrefourBackplateMesh}
+							}
+						},
+						{
+							"A_088_rune_cimetiere", new GlyphTransformationsOnLocation {
+								Position = new Vector3(-0.0409f, 0.1088f, 0.2955f),
+								Rotation = new Vector3(0, 0, 0),
+								Scale = new Vector3(0.25f, 0.25f, 0.25f),
+								NameOfMaterialToAssign = "DecorsCombined",
+								Colors = SideColors.Uniform(ColorsList.Devotee_Orange),
+								UseVisibleMeshRendererSettings = true,
+								BackplateMesh = new MeshData[] {BackPlateMeshes.CarrefourBackplateMesh}
+							}
+						}
+					}
+				}
+			}
+		},
+		{
+			"A15_Abbaye_Est", new Dictionary<string, Dictionary<string, GlyphTransformationsOnLocation>>()
+			{
+				{
+					"A_087_Statue_Bouche", new Dictionary<string, GlyphTransformationsOnLocation>()
+					{
+						{
+							"A_087_runes", new GlyphTransformationsOnLocation {
+								Position = new Vector3(-0.0425f, 0.0383f, 0.0931f),
+								Rotation = new Vector3(0, 0, 0),
+								Scale = new Vector3(0.21f, 0.21f, 0.01f),
+								DisableMeshRenderer = true,
+								BackplateMesh = new MeshData[] {
+									new MeshData() {
+										IsMeshACutout = true,
+										CutoutBase = GlyphHandler.sSingleton.SpecialShapesStorage["PlaqueMini"],
+										NameOfMaterialToAssign = "DecorsCombined",
+										Colors = SideColors.Uniform(ColorsList.Devotee_BrightYellow),
+										UseVisibleMeshRendererSettings = true,
+										Scale = new(1f, 1f, 3f),
+										Position = new(-0.12f, 0.043f, -0.2533f)
+									}
+								},
+								RelatedTransformations = new RelatedObjectTransformations[] {
+									new RelatedObjectTransformations() {
+										Path = "p/p/c.0",
+										DisableMeshRenderer = true
+
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
 	};
 
 
@@ -344,11 +470,14 @@ public struct GlyphTransformationsOnLocation
 	public Vector3 Position;
 	public Vector3 Rotation;
 	public Vector3 Scale;
+	public Vector3 AdditionalOffsetBetweenGlyphs;
 	public RelatedObjectTransformations[] RelatedTransformations;
 	public string NameOfMaterialToAssign;
 	public SideColors Colors;
 	public bool AreGlyphsVertical; // default false
 	public MeshData[] BackplateMesh;
+	public bool DisableMeshRenderer;
+	public bool UseVisibleMeshRendererSettings;
 
 }
 
@@ -359,6 +488,7 @@ public struct RelatedObjectTransformations
 	public Vector3 Rotation;
 	public Vector3 Scale;
 	public bool DisableMeshRenderer;
+	public bool UseVisibleMeshRendererSettings;
 	public MeshData[] MeshData;
 
 }

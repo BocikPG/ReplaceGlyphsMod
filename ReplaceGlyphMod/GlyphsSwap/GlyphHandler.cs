@@ -82,6 +82,9 @@ public class GlyphHandler : MonoBehaviour
             {
                 "Plaque", new Glyph3DData(GlyphPathResolver.GetSpecialSpritePath("Plaque"))
             },
+            {
+                "PlaqueMini", new Glyph3DData(GlyphPathResolver.GetSpecialSpritePath("PlaqueMini"))
+            },
         };
     }
 

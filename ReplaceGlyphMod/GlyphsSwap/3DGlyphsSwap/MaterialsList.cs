@@ -29,6 +29,13 @@ public class MaterialsList
 				Level = LevelType.ABBAYE,
 				LevelId = 8
 			}
+		},
+		{
+			"ShopArea_Glyps", new MaterialSource {
+				MaterialName = "Abbaye_Jaune_LowEdge_1 (Instance)",
+				Level = LevelType.ABBAYE,
+				LevelId = 20
+			}
 		}
 	};
 

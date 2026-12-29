@@ -62,7 +62,6 @@ class LookRunePatch
 
 		GlyphHandler.sSingleton.StartCoroutine(ApplyChangesBasedOnLocation(transform, lookRune.gameObject.scene.name, lookRune.transform.parent.name, lookRune.name, glyphs, meshFilter, meshRenderer));
 
-		meshRenderer.enabled = true;
 		lookRune.SetFieldValue("renderMesh", meshRenderer);
 
 		Plugin.Logger.LogInfo($"LookRunePatch: Replaced mesh for {runes.Length} glyphs in language {runeLang}");
@@ -83,7 +82,7 @@ class LookRunePatch
 			yield break;
 		}
 
-		var mesh = Glyph3DData.CombineGlyphsToMesh(glyphs, Vector3.zero, transformations.AreGlyphsVertical);
+		var mesh = Glyph3DData.CombineGlyphsToMesh(glyphs, transformations.AdditionalOffsetBetweenGlyphs, transformations.AreGlyphsVertical);
 		SetColors(mesh, transformations.Colors);
 		meshFilter.sharedMesh = mesh;
 
@@ -136,14 +135,19 @@ class LookRunePatch
 				var meshRend = targetTransform.GetComponentInChildren<MeshRenderer>();
 				var meshFil = targetTransform.GetComponentInChildren<MeshFilter>();
 
+				//Plugin.Logger.LogInfo($"Mesh. MeshData?:{related.MeshData.Length}");
+				yield return ApplyMeshData(related.MeshData, targetTransform, glyphs, transformations.AreGlyphsVertical, meshRend, meshFil);
+
 				if (related.DisableMeshRenderer)
 				{
 					if (meshRend != null)
 						meshRend.forceRenderingOff = true;
 				}
 
-				//Plugin.Logger.LogInfo($"Mesh. MeshData?:{related.MeshData.Length}");
-				yield return ApplyMeshData(related.MeshData, targetTransform, glyphs, transformations.AreGlyphsVertical, meshRend, meshFil);
+				if (related.UseVisibleMeshRendererSettings)
+				{
+					SetMeshRendererSettings_Visible(meshRend);
+				}
 
 			}
 		}
@@ -166,6 +170,12 @@ class LookRunePatch
 					meshRenderer.sharedMaterial = mat;
 				}
 			}
+		}
+
+		meshRenderer.enabled = !transformations.DisableMeshRenderer;
+		if (transformations.UseVisibleMeshRendererSettings)
+		{
+			SetMeshRendererSettings_Visible(meshRenderer);
 		}
 
 		Plugin.Logger.LogInfo("apply");
@@ -256,6 +266,11 @@ class LookRunePatch
 				newRenderer.sharedMaterials = new[] { renderer.sharedMaterial };
 		}
 
+		if (meshData.UseVisibleMeshRendererSettings)
+		{
+			SetMeshRendererSettings_Visible(newRenderer);
+		}
+
 		newRenderer.enabled = true;
 
 		return newRenderer;
@@ -298,12 +313,19 @@ class LookRunePatch
 			meshRenderer.SetPropertyBlock(propertyBlock);
 		}
 	}
+
+	private static void SetMeshRendererSettings_Visible(MeshRenderer meshRenderer)
+	{
+		meshRenderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.On;
+		meshRenderer.receiveShadows = true;
+
+	}
+
+
 	public static void SetColors(Mesh mesh, SideColors colors)
 	{
 		if (colors.Front == default)
 			return;
-
-		Plugin.Logger.LogWarning("Recoloring");
 
 		SetColors(mesh, colors.Front, colors.Back, colors.Walls);
 	}
