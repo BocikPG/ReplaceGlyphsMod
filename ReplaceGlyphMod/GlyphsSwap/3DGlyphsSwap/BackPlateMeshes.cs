@@ -17,10 +17,14 @@ public static class BackPlateMeshes
 		public Glyph3DData CutoutBase; 	// used only if(IsMeshACutout == true)
 		public bool IsMeshACutout; 		// if yes then mesh is specialBase and glyphs are taken from current location
 		public string NameOfMaterialToAssign;
+		public SideColors Colors;
+		public Vector3 Position;
+		public Vector3 Rotation;
+		public Vector3 Scale;
 		public Vector3 offset;
 	}
 
-	private static Mesh CreateQuadMesh(float x, float y, float z = 0.01f)
+	public static Mesh CreateQuadMesh(float x, float y, float z = 0.01f)
 	{
 		Mesh mesh = new Mesh();
 

@@ -265,16 +265,29 @@ public static class Glyphs3DTransformationTable
 									{
 										Path = "p/p/c.0",
 										DisableMeshRenderer = true,
-										Position = new Vector3(-0.16f, 0, 3.73f),
-										Scale = new Vector3(3,3,3),
 										MeshData =
 										[
 											new MeshData
 											{
 												CutoutBase = GlyphHandler.sSingleton.SpecialShapesStorage["CoatOfArms"],
 												IsMeshACutout = true,
-												NameOfMaterialToAssign = "DecorsCombined"
-											}
+												NameOfMaterialToAssign = "DecorsCombined",
+												Colors = new SideColors
+												{
+													Front = ColorsList.Devotee_Orange,
+													Back = ColorsList.Devotee_Orange,
+													Walls = ColorsList.Devotee_Orange,
+												},
+												Position = new(-1.1791f, -0.8418f, -0.02f),
+												Scale = new(3.6f,3.6f,0.5f)
+											},
+											new MeshData
+											{
+												Mesh = BackPlateMeshes.CreateQuadMesh(1,1),
+												NameOfMaterialToAssign = "DecorsCombined",
+												Position = new(-0.7991f, -0.02f, 0.01f),
+												Scale = new(0.3f,0.6f,1f)
+											},
 										]
 									}
 								]
@@ -333,6 +346,7 @@ public struct GlyphTransformationsOnLocation
 	public Vector3 Scale;
 	public RelatedObjectTransformations[] RelatedTransformations;
 	public string NameOfMaterialToAssign;
+	public SideColors Colors;
 	public bool AreGlyphsVertical; // default false
 	public MeshData[] BackplateMesh;
 
@@ -345,7 +359,14 @@ public struct RelatedObjectTransformations
 	public Vector3 Rotation;
 	public Vector3 Scale;
 	public bool DisableMeshRenderer;
-	public string NameOfMaterialToAssign;
 	public MeshData[] MeshData;
 
+}
+
+public struct SideColors
+{
+	public Color Front;
+	public Color Back;
+	public Color Walls;
+	public static SideColors Uniform(Color c) => new() { Front = c, Back = c, Walls = c };
 }

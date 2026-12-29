@@ -49,16 +49,6 @@ public static class CutOutMeshes
 			cursor += (areGlyphsVertical ? bounds.size.y : bounds.size.x) * PART_OF_GLYPH_SIZE_FOR_GAP;
 		}
 
-		foreach (var outer in glyphData.Regions[0].OuterVec3)
-		{
-			Plugin.Logger.LogInfo($"Outer base end point: {outer}");
-		}
-		foreach (var outer in glyphData.Regions[0].HolesVec3)
-		{
-			foreach (var hole in outer)
-				Plugin.Logger.LogInfo($"Hole base end point{hole}");
-		}
-
 		Glyph3DCreateVertData.Tessellate(glyphData.Regions, WindingRule.EvenOdd);
 		Glyph3DCreateVertData.CreateBackPlate(glyphData.Regions, Z_STEP);
 		Glyph3DCreateVertData.CreateWalls(glyphData.Regions, Z_STEP);

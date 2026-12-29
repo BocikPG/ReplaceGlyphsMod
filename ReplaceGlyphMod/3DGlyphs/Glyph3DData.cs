@@ -128,10 +128,12 @@ public class Glyph3DData
 
 		Vector3[] vectors;
 		int[] triangles;
-		MergeRegions(out vectors, out triangles);
+		Vector2[] colors;
+		MergeRegions(out vectors, out triangles, out colors);
 
 		mesh.vertices = vectors;
 		mesh.triangles = triangles;
+		mesh.uv5 = colors;
 
 		mesh.RecalculateNormals();
 		mesh.RecalculateBounds();
@@ -140,18 +142,24 @@ public class Glyph3DData
 		return mesh;
 	}
 
-	private void MergeRegions(out Vector3[] vertices, out int[] triangles)
+	private void MergeRegions(out Vector3[] vertices, out int[] triangles, out Vector2[] colors)
 	{
 		List<Vector3> outputVert = new();
 		List<int> outputTriangles = new();
+		List<Vector2> outputColors = new();
 		int verticesCounter = 0;
+
 		foreach (var region in Regions)
 		{
 			verticesCounter = MergeRegionsMini(region.Vertices, region.Triangles, outputVert, outputTriangles, verticesCounter);
+
+			for (int i = 0; i < region.Vertices.Length; i++)
+				outputColors.Add(new Vector2(region.Id, 0f));
 		}
 
 		vertices = outputVert.ToArray();
 		triangles = outputTriangles.ToArray();
+		colors = outputColors.ToArray();
 	}
 
 	private static int MergeRegionsMini(Vector3[] vertInput, int[] triInput, List<Vector3> outputVert, List<int> outputTriangles, int verticesCounter)

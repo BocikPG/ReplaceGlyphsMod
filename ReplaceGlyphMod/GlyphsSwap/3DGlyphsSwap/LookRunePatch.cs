@@ -84,6 +84,7 @@ class LookRunePatch
 		}
 
 		var mesh = Glyph3DData.CombineGlyphsToMesh(glyphs, Vector3.zero, transformations.AreGlyphsVertical);
+		SetColors(mesh, transformations.Colors);
 		meshFilter.sharedMesh = mesh;
 
 		if (transformations.RelatedTransformations != null)
@@ -211,17 +212,9 @@ class LookRunePatch
 
 		Plugin.Logger.LogInfo($"Created GlyphSubMesh in {parentTransform.name}");
 
-		var position = meshData.offset;
-		if (filter != null && filter.sharedMesh != null)
-		{
-			if (meshData.Mesh != null)
-			{
-				var bounds = filter.sharedMesh.bounds;
-				var target = new Vector3(bounds.center.x, bounds.center.y, bounds.min.z - meshData.Mesh.bounds.extents.z);
-				position = target - meshData.Mesh.bounds.center + meshData.offset;
-			}
-		}
-		obj.transform.localPosition = position;
+		obj.transform.localPosition = meshData.Position;
+		obj.transform.localRotation = Quaternion.Euler(meshData.Rotation);
+		obj.transform.localScale = meshData.Scale;
 
 		Plugin.Logger.LogInfo($"after position get");
 
@@ -234,7 +227,9 @@ class LookRunePatch
 				Plugin.Logger.LogError("IsMeshACutout is true, but CutoutBase is empty - FIX! " + parentTransform.parent.name);
 				return null;
 			}
-			newFilter.sharedMesh = CutOutMeshes.Create(meshData.CutoutBase, glyphs, areGlyphsVertical);
+			var mesh = CutOutMeshes.Create(meshData.CutoutBase, glyphs, areGlyphsVertical);
+			SetColors(mesh, meshData.Colors);
+			newFilter.sharedMesh = mesh;
 		}
 		else
 		{
@@ -243,7 +238,9 @@ class LookRunePatch
 				Plugin.Logger.LogError("IsMeshACutout is false, but Mesh is empty - FIX! " + parentTransform.parent.name);
 				return null;
 			}
-			newFilter.sharedMesh = meshData.Mesh;
+			var mesh = UnityEngine.Object.Instantiate(meshData.Mesh);
+			SetColors(mesh, meshData.Colors);
+			newFilter.sharedMesh = mesh;
 		}
 		Plugin.Logger.LogInfo($"after newMeshFIlter");
 
@@ -300,5 +297,31 @@ class LookRunePatch
 			meshRendererOriginal.GetPropertyBlock(propertyBlock);
 			meshRenderer.SetPropertyBlock(propertyBlock);
 		}
+	}
+	public static void SetColors(Mesh mesh, SideColors colors)
+	{
+		if (colors.Front == default)
+			return;
+
+		Plugin.Logger.LogWarning("Recoloring");
+
+		SetColors(mesh, colors.Front, colors.Back, colors.Walls);
+	}
+
+	public static void SetColors(Mesh mesh, Color front, Color back, Color walls)
+	{
+		var colors = new Color[mesh.uv5.Length];
+		var uvs = mesh.uv5;
+		for (int i = 0; i < colors.Length; i++)
+		{
+			var uvData = uvs[i].x;
+			if (uvData > 0)
+				colors[i] = front;
+			else if (uvData < 0)
+				colors[i] = back;
+			else
+				colors[i] = walls;
+		}
+		mesh.colors = colors;
 	}
 }
