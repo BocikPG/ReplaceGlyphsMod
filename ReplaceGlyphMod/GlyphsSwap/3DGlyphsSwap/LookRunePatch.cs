@@ -5,6 +5,7 @@ using System.Collections;
 using System.Collections.Generic;
 using BepInEx;
 using HarmonyLib;
+using Mono.Cecil.Cil;
 using ReplaceGlyphMod.GlyphsMeshes;
 using ReplaceGlyphMod.GlyphSwap;
 using UnityEngine;
@@ -12,15 +13,31 @@ using UnityEngine;
 
 namespace ReplaceGlyphMod.Glyphs3DSwap;
 
+internal class RunesData
+{
+	public bool IsReplaced = false;
+	public bool IsRunRandomized = true; //TODO_RUN_SELECTOR: change when making run selector
+	public long Seed = 100;
+	public string PackName;
+
+}
+
 [HarmonyPatch(typeof(LookRune), nameof(LookRune.Init))]
 class LookRunePatch
 {
+	public static Dictionary<LookRune, RunesData> ReplacedData = new();
 	static readonly AccessTools.FieldRef<LookRune, MeshRenderer> _renderMeshRef = AccessTools.FieldRefAccess<LookRune, MeshRenderer>("renderMesh");
 
 	static void Postfix(LookRune __instance)
 	{
-		if (__instance.transform.childCount == 1) // already added mesh, skip
-			return;
+		if (ReplacedData.TryGetValue(__instance, out var data))
+		{
+			if (data.IsReplaced)
+			{
+				//TODO_RUN_SELECTOR: do rest of this method if seed/packName changed
+				return;
+			}
+		}
 
 		var runes = __instance.inscription.inscription.runes;
 		var runeLang = __instance.inscription.inscription.language;
@@ -42,6 +59,16 @@ class LookRunePatch
 			return;
 		}
 
+		var parentTransform = __instance.transform;
+		if (parentTransform.childCount > 0) // already added mesh, skip
+		{
+			Plugin.Logger.LogWarning($"Removing {parentTransform.childCount} children");
+			foreach (Transform child in parentTransform)
+				UnityEngine.Object.Destroy(child.gameObject);
+		}
+
+		ReplacedData.Add(__instance, new RunesData() { IsReplaced = true });
+
 		var lookRune = __instance.GetComponentInChildren<LookRune>();
 
 		var meshRendererOriginal = _renderMeshRef(__instance);
@@ -57,7 +84,7 @@ class LookRunePatch
 
 		var transform = gameObject.transform;
 
-		transform.SetParent(meshRendererOriginal.transform);
+		transform.SetParent(parentTransform.transform);
 		transform.localPosition = Vector3.zero;
 
 		GlyphHandler.sSingleton.StartCoroutine(ApplyChangesBasedOnLocation(transform, lookRune.gameObject.scene.name, lookRune.transform.parent.name, lookRune.name, glyphs, meshFilter, meshRenderer));
@@ -65,6 +92,7 @@ class LookRunePatch
 		lookRune.SetFieldValue("renderMesh", meshRenderer);
 
 		Plugin.Logger.LogInfo($"LookRunePatch: Replaced mesh for {runes.Length} glyphs in language {runeLang}");
+
 	}
 
 	internal static IEnumerator ApplyChangesBasedOnLocation(Transform transform, string sceneName, string parentObjName, string objName, List<Glyph3DData> glyphs, MeshFilter meshFilter, MeshRenderer meshRenderer)

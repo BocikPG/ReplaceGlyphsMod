@@ -40,18 +40,18 @@ internal static class Glyphs3DTransformationTable
 					{
 						{
 							"runes_1", new GlyphTransformationsOnLocation {
-								Position = new Vector3(-0.0261f, 0f, 0.0284f), 
+								Position = new Vector3(-0.0261f, 0f, 0.0284f),
 								Rotation = new Vector3(270f, 86.76f, 0f),
-								Scale = new Vector3(0.12f, 0.12f, 0.02f), 
+								Scale = new Vector3(0.12f, 0.12f, 0.02f),
 								GlyphPhraseAngle = 130f,
 								TargetLength = 0.5f
 							}
 						},
 						{
 							"runes_2", new GlyphTransformationsOnLocation {
-								Position = new Vector3(0.0247f, 0f, -0.0299f),   
+								Position = new Vector3(0.0247f, 0f, -0.0299f),
 								Rotation = new Vector3(270f, 271.5f, 0f),
-								Scale = new Vector3(0.12f, 0.12f, 0.02f), 
+								Scale = new Vector3(0.12f, 0.12f, 0.02f),
 								GlyphPhraseAngle = 130f,
 								TargetLength = 0.5f
 							}
@@ -489,6 +489,34 @@ internal static class Glyphs3DTransformationTable
 			}
 		},
 		{
+			"A13_Parvis", new Dictionary<string, Dictionary<string, GlyphTransformationsOnLocation>>()
+			{
+				{
+					"Portail_Eglise_Runes", new Dictionary<string, GlyphTransformationsOnLocation>()
+					{
+						{
+							"portail_eglise_runes_1", new GlyphTransformationsOnLocation {					
+								Position = new Vector3(-2.7649f, -0.6905f, -0.02f),
+								Rotation = new Vector3(0, 0, 0),
+								Scale = new Vector3(5.5f, 5.5f, 1f),
+								AdditionalOffsetBetweenGlyphs = new(0.02f,0f)
+
+								
+							}
+							
+						},
+						{
+							"portail_eglise_runes_2", new GlyphTransformationsOnLocation {
+								Position = new Vector3(0.253f, -0.4353f, -0.0896f),
+								Rotation = new Vector3(0, 0, 0),
+								Scale = new Vector3(3.5f, 3.5f, 1f),
+							}
+						}
+					}
+				}
+			}
+		},
+		{
 			"A27_Cimetiere", new Dictionary<string, Dictionary<string, GlyphTransformationsOnLocation>>()
 			{
 				{
@@ -501,8 +529,9 @@ internal static class Glyphs3DTransformationTable
 								Scale = new Vector3(0.21f, 0.21f, 0.01f),
 								DisableMeshRenderer = true,
 								BackplateMesh = new MeshData[] {
-									new MeshData() {
-										IsMeshACutout = true,
+									new MeshData()
+	{
+		IsMeshACutout = true,
 										CutoutBase = GlyphHandler.sSingleton.SpecialShapesStorage["Plaque4Glyphs"],
 										NameOfMaterialToAssign = "DecorsCombined",
 										Colors = SideColors.Uniform(ColorsList.Devotee_BrightYellow),
@@ -510,10 +539,11 @@ internal static class Glyphs3DTransformationTable
 										Scale = new(1f, 1f, 3f),
 										Position = new(-0.12f, 0.043f, -0.2533f)
 									}
-								},
+},
 								RelatedTransformations = new RelatedObjectTransformations[] {
-									new RelatedObjectTransformations() {
-										Path = "p/p/c.0",
+									new RelatedObjectTransformations()
+{
+	Path = "p/p/c.0",
 										DisableMeshRenderer = true
 
 									}
@@ -523,13 +553,13 @@ internal static class Glyphs3DTransformationTable
 					}
 				},
 				{
-					"A_Cimetiere_Portique", new Dictionary<string, GlyphTransformationsOnLocation>()
+	"A_Cimetiere_Portique", new Dictionary<string, GlyphTransformationsOnLocation>()
 					{
 						{
 							"A_Cimetiere_portique_rune", new GlyphTransformationsOnLocation {
 								Position = new Vector3(-0.5025f, 2.8338f, 0.0457f),
 								Rotation = new Vector3(0, 0, 0),
-								Scale = new Vector3(4f, 4f, 0.5f), 
+								Scale = new Vector3(4f, 4f, 0.5f),
 								NameOfMaterialToAssign = "DecorsCombined",
 								Colors = SideColors.Uniform(ColorsList.Devotee_Yellow1),
 								BackplateMesh = new MeshData[] {
@@ -539,7 +569,7 @@ internal static class Glyphs3DTransformationTable
 										Colors = SideColors.Uniform(ColorsList.Devotee_Orange),
 										UseVisibleMeshRendererSettings = true,
 										Scale = new(1.9f, 1.9f, 1f),
-										Position = new(0.032f, 0.041f, -0.0986f) 
+										Position = new(0.032f, 0.041f, -0.0986f)
 									}
 								},
 							}
@@ -547,13 +577,13 @@ internal static class Glyphs3DTransformationTable
 					}
 				},
 				{
-					"A_Cimetiere_Stele_Indice", new Dictionary<string, GlyphTransformationsOnLocation>()
+	"A_Cimetiere_Stele_Indice", new Dictionary<string, GlyphTransformationsOnLocation>()
 					{
 						{
 							"A_Cimetiere_Stele_Indice_runes_1", new GlyphTransformationsOnLocation {
-								Position = new Vector3(-0.337f, 0.6601f, 0.2037f), 
+								Position = new Vector3(-0.337f, 0.6601f, 0.2037f),
 								Rotation = new Vector3(0, 0, 0),
-								Scale = new Vector3(2f, 2f, 0.01f), 
+								Scale = new Vector3(2f, 2f, 0.01f),
 								NameOfMaterialToAssign = "DecorsCombined",
 								Colors = SideColors.Uniform(ColorsList.Devotee_Bordo),
 								BackplateMesh = new MeshData[] {
@@ -562,7 +592,7 @@ internal static class Glyphs3DTransformationTable
 										NameOfMaterialToAssign = "DecorsCombined",
 										Colors = SideColors.Uniform(ColorsList.Devotee_BrightYellow),
 										UseVisibleMeshRendererSettings = true,
-										Scale = new(0.225f, 0.335f, 0.1f), 
+										Scale = new(0.225f, 0.335f, 0.1f),
 										Position = new(0.1691f, 0.0f, -0.0f)
 									}
 								},
@@ -575,7 +605,7 @@ internal static class Glyphs3DTransformationTable
 								Scale = new Vector3(2f, 2f, 0.01f),
 								NameOfMaterialToAssign = "DecorsCombined",
 								Colors = SideColors.Uniform(ColorsList.Devotee_Bordo),
-								
+
 							}
 						},
 					}
