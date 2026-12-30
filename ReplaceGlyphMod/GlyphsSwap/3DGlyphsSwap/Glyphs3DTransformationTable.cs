@@ -438,7 +438,7 @@ public static class Glyphs3DTransformationTable
 								BackplateMesh = new MeshData[] {
 									new MeshData() {
 										IsMeshACutout = true,
-										CutoutBase = GlyphHandler.sSingleton.SpecialShapesStorage["PlaqueMini"],
+										CutoutBase = GlyphHandler.sSingleton.SpecialShapesStorage["Plaque4Glyphs"],
 										NameOfMaterialToAssign = "DecorsCombined",
 										Colors = SideColors.Uniform(ColorsList.Devotee_BrightYellow),
 										UseVisibleMeshRendererSettings = true,
@@ -457,6 +457,100 @@ public static class Glyphs3DTransformationTable
 						}
 					}
 				}
+			}
+		},
+		{
+			"A27_Cimetiere", new Dictionary<string, Dictionary<string, GlyphTransformationsOnLocation>>()
+			{
+				{
+					"Cimetiere_Statue", new Dictionary<string, GlyphTransformationsOnLocation>()
+					{
+						{
+							"A_086_runes", new GlyphTransformationsOnLocation {
+								Position = new Vector3(-0.0425f, 0.0383f, 0.0931f),
+								Rotation = new Vector3(0, 0, 0),
+								Scale = new Vector3(0.21f, 0.21f, 0.01f),
+								DisableMeshRenderer = true,
+								BackplateMesh = new MeshData[] {
+									new MeshData() {
+										IsMeshACutout = true,
+										CutoutBase = GlyphHandler.sSingleton.SpecialShapesStorage["Plaque4Glyphs"],
+										NameOfMaterialToAssign = "DecorsCombined",
+										Colors = SideColors.Uniform(ColorsList.Devotee_BrightYellow),
+										UseVisibleMeshRendererSettings = true,
+										Scale = new(1f, 1f, 3f),
+										Position = new(-0.12f, 0.043f, -0.2533f)
+									}
+								},
+								RelatedTransformations = new RelatedObjectTransformations[] {
+									new RelatedObjectTransformations() {
+										Path = "p/p/c.0",
+										DisableMeshRenderer = true
+
+									}
+								}
+							}
+						}
+					}
+				},
+				{
+					"A_Cimetiere_Portique", new Dictionary<string, GlyphTransformationsOnLocation>()
+					{
+						{
+							"A_Cimetiere_portique_rune", new GlyphTransformationsOnLocation {
+								Position = new Vector3(-0.5025f, 2.8338f, 0.0457f),
+								Rotation = new Vector3(0, 0, 0),
+								Scale = new Vector3(4f, 4f, 0.5f), 
+								NameOfMaterialToAssign = "DecorsCombined",
+								Colors = SideColors.Uniform(ColorsList.Devotee_Yellow1),
+								BackplateMesh = new MeshData[] {
+									new MeshData() {
+										Mesh = GlyphHandler.sSingleton.SpecialShapesStorage["Circle"].Mesh,
+										NameOfMaterialToAssign = "DecorsCombined",
+										Colors = SideColors.Uniform(ColorsList.Devotee_Orange),
+										UseVisibleMeshRendererSettings = true,
+										Scale = new(1.9f, 1.9f, 1f),
+										Position = new(0.032f, 0.041f, -0.0986f) 
+									}
+								},
+							}
+						}
+					}
+				},
+				{
+					"A_Cimetiere_Stele_Indice", new Dictionary<string, GlyphTransformationsOnLocation>()
+					{
+						{
+							"A_Cimetiere_Stele_Indice_runes_1", new GlyphTransformationsOnLocation {
+								Position = new Vector3(-0.337f, 0.6601f, 0.2037f), 
+								Rotation = new Vector3(0, 0, 0),
+								Scale = new Vector3(2f, 2f, 0.01f), 
+								NameOfMaterialToAssign = "DecorsCombined",
+								Colors = SideColors.Uniform(ColorsList.Devotee_Bordo),
+								BackplateMesh = new MeshData[] {
+									new MeshData() {
+										Mesh = BackPlateMeshes.CreateQuadMesh(1f,1f),
+										NameOfMaterialToAssign = "DecorsCombined",
+										Colors = SideColors.Uniform(ColorsList.Devotee_BrightYellow),
+										UseVisibleMeshRendererSettings = true,
+										Scale = new(0.225f, 0.335f, 0.1f), 
+										Position = new(0.1691f, 0.0f, -0.0f)
+									}
+								},
+							}
+						},
+						{
+							"A_Cimetiere_Stele_Indice_runes_2", new GlyphTransformationsOnLocation {
+								Position = new Vector3(-0.337f, 0.3501f, 0.2037f),
+								Rotation = new Vector3(0, 0, 0),
+								Scale = new Vector3(2f, 2f, 0.01f),
+								NameOfMaterialToAssign = "DecorsCombined",
+								Colors = SideColors.Uniform(ColorsList.Devotee_Bordo),
+								
+							}
+						},
+					}
+				},
 			}
 		},
 	};
