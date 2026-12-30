@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.IO;
 using ReplaceGlyphMod.GlyphSwap;
 using UnityEngine;
 
@@ -495,15 +496,12 @@ internal static class Glyphs3DTransformationTable
 					"Portail_Eglise_Runes", new Dictionary<string, GlyphTransformationsOnLocation>()
 					{
 						{
-							"portail_eglise_runes_1", new GlyphTransformationsOnLocation {					
+							"portail_eglise_runes_1", new GlyphTransformationsOnLocation {
 								Position = new Vector3(-2.7649f, -0.6905f, -0.02f),
 								Rotation = new Vector3(0, 0, 0),
 								Scale = new Vector3(5.5f, 5.5f, 1f),
-								AdditionalOffsetBetweenGlyphs = new(0.02f,0f)
-
-								
 							}
-							
+
 						},
 						{
 							"portail_eglise_runes_2", new GlyphTransformationsOnLocation {
@@ -511,6 +509,123 @@ internal static class Glyphs3DTransformationTable
 								Rotation = new Vector3(0, 0, 0),
 								Scale = new Vector3(3.5f, 3.5f, 1f),
 							}
+						}
+					}
+				}
+			}
+		},
+		{
+			"A14_ZoomParvis", new Dictionary<string, Dictionary<string, GlyphTransformationsOnLocation>>()
+			{
+				{
+					"puzzle_parvis_bouton_1", new Dictionary<string, GlyphTransformationsOnLocation>()
+					{
+						{
+							"bouton_1", new GlyphTransformationsOnLocation {
+								DisableMeshRenderer = true,
+								RelatedTransformations = new RelatedObjectTransformations[] {
+									new RelatedObjectTransformations() {
+										Path = "p/c.1",
+										Scale = new(1f, 1f, 1f),
+										MeshData = new MeshData[] {
+											BackPlateMeshes.ChurchPuzzleBackplateMesh, 
+											new MeshData() {
+												UseGlyphMesh = true,
+												NameOfMaterialToAssign = "DecorsCombined",
+												Colors = SideColors.Uniform(ColorsList.Devotee_Bordo),
+								
+												Scale = new(0.45f,0.45f,0.1f),
+												Rotation = new(90,0,0)
+										}}
+									}
+								}
+
+							}
+
+						}
+					}
+				},
+				{
+					"puzzle_parvis_bouton_2", new Dictionary<string, GlyphTransformationsOnLocation>()
+					{
+						{
+							"bouton_2", new GlyphTransformationsOnLocation {
+								DisableMeshRenderer = true,
+								RelatedTransformations = new RelatedObjectTransformations[] {
+									new RelatedObjectTransformations() {
+										Path = "p/c.1",
+										Scale = new(1f, 1f, 1f),
+										MeshData = new MeshData[] {
+											BackPlateMeshes.ChurchPuzzleBackplateMesh, 
+											new MeshData() {
+												UseGlyphMesh = true,
+												NameOfMaterialToAssign = "DecorsCombined",
+												Colors = SideColors.Uniform(ColorsList.Devotee_Bordo),
+								
+												Scale = new(0.45f,0.45f,0.1f),
+												Rotation = new(90,0,0)
+										}}
+									}
+								}
+
+							}
+
+						}
+					}
+				},
+				{
+					"puzzle_parvis_bouton_3", new Dictionary<string, GlyphTransformationsOnLocation>()
+					{
+						{
+							"bouton_3", new GlyphTransformationsOnLocation {
+								DisableMeshRenderer = true,
+								RelatedTransformations = new RelatedObjectTransformations[] {
+									new RelatedObjectTransformations() {
+										Path = "p/c.1",
+										Scale = new(1f, 1f, 1f),
+										MeshData = new MeshData[] {
+											BackPlateMeshes.ChurchPuzzleBackplateMesh, 
+											new MeshData() {
+												UseGlyphMesh = true,
+												NameOfMaterialToAssign = "DecorsCombined",
+												Colors = SideColors.Uniform(ColorsList.Devotee_Bordo),
+								
+												Scale = new(0.45f,0.45f,0.1f),
+												Rotation = new(90,0,0)
+										}}
+									}
+								}
+
+							}
+
+						}
+					}
+				},
+				{
+					"puzzle_parvis_bouton_4", new Dictionary<string, GlyphTransformationsOnLocation>()
+					{
+						{
+							"bouton_4", new GlyphTransformationsOnLocation {
+								DisableMeshRenderer = true,
+								RelatedTransformations = new RelatedObjectTransformations[] {
+									new RelatedObjectTransformations() {
+										Path = "p/c.1",
+										Scale = new(1f, 1f, 1f),
+										MeshData = new MeshData[] {
+											BackPlateMeshes.ChurchPuzzleBackplateMesh, 
+											new MeshData() {
+												UseGlyphMesh = true,
+												NameOfMaterialToAssign = "DecorsCombined",
+												Colors = SideColors.Uniform(ColorsList.Devotee_Bordo),
+								
+												Scale = new(0.45f,0.45f,0.1f),
+												Rotation = new(90,0,0)
+										}}
+									}
+								}
+
+							}
+
 						}
 					}
 				}

@@ -24,6 +24,13 @@ internal static class BackPlateMeshes
 		Scale = new(0.06f, 0.06f, 0.05f),
 		Position = new(0.1243f, 0.1319f, -0.0312f)
 	};
+	public static readonly MeshData ChurchPuzzleBackplateMesh = new MeshData
+	{
+		Mesh = CreateQuadMesh(1f, 1f, 1f),
+		NameOfMaterialToAssign = "DecorsCombined",
+		Colors = SideColors.Uniform(ColorsList.Devotee_BrightYellow),
+		Scale = new(0.025f, 0.025f, 0.025f),
+	};
 
 	public static Mesh CreateQuadMesh(float x, float y, float z = 0.01f)
 	{
@@ -144,4 +151,6 @@ internal struct MeshData
 	public bool UseVisibleMeshRendererSettings;
 	public float GlyphPhraseAngle;
 	public float TargetLength;
+	public bool UseGlyphMesh;
+	public Vector3 AdditionalOffsetBetweenGlyphs;
 }

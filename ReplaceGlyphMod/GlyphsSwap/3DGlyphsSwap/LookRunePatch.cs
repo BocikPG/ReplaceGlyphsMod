@@ -41,17 +41,7 @@ class LookRunePatch
 
 		var runes = __instance.inscription.inscription.runes;
 		var runeLang = __instance.inscription.inscription.language;
-		List<Glyph3DData> glyphs = new();
-		for (int i = 0; i < runes.Length; i++)
-		{
-			if (!GlyphHandler.sSingleton.Glyphs3DStorage[runeLang].TryGetValue(runes[i], out var glyphData))
-			{
-				Plugin.Logger.LogWarning($"LookRunePatch: Glyph3DData for rune {runes[i]} in language {runeLang} not found, skipping");
-				continue;
-			}
-			glyphs.Add(glyphData);
-		}
-		glyphs.Reverse();
+		List<Glyph3DData> glyphs = GetGlyph3dDataFromRunesIds(runes, runeLang);
 
 		if (glyphs.Count == 0)
 		{
@@ -93,6 +83,22 @@ class LookRunePatch
 
 		Plugin.Logger.LogInfo($"LookRunePatch: Replaced mesh for {runes.Length} glyphs in language {runeLang}");
 
+	}
+
+	public static List<Glyph3DData> GetGlyph3dDataFromRunesIds(int[] runes, LanguageType runeLang)
+	{
+		List<Glyph3DData> glyphs = new();
+		for (int i = 0; i < runes.Length; i++)
+		{
+			if (!GlyphHandler.sSingleton.Glyphs3DStorage[runeLang].TryGetValue(runes[i], out var glyphData))
+			{
+				Plugin.Logger.LogWarning($"LookRunePatch: Glyph3DData for rune {runes[i]} in language {runeLang} not found, skipping");
+				continue;
+			}
+			glyphs.Add(glyphData);
+		}
+		glyphs.Reverse();
+		return glyphs;
 	}
 
 	internal static IEnumerator ApplyChangesBasedOnLocation(Transform transform, string sceneName, string parentObjName, string objName, List<Glyph3DData> glyphs, MeshFilter meshFilter, MeshRenderer meshRenderer)
@@ -180,9 +186,12 @@ class LookRunePatch
 			}
 		}
 
-		transform.localPosition = transformations.Position;
-		transform.localRotation = Quaternion.Euler(transformations.Rotation);
-		transform.localScale = transformations.Scale;
+		if (transformations.Position != Vector3.zero)
+			transform.localPosition = transformations.Position;
+		if (transformations.Rotation != Vector3.zero)
+			transform.localRotation = Quaternion.Euler(transformations.Rotation);
+		if (transformations.Scale != Vector3.zero)
+			transform.localScale = transformations.Scale;
 
 		if (transformations.NameOfMaterialToAssign != null && !transformations.NameOfMaterialToAssign.IsNullOrWhiteSpace())
 		{
@@ -250,9 +259,12 @@ class LookRunePatch
 
 		Plugin.Logger.LogInfo($"Created GlyphSubMesh in {parentTransform.name}");
 
-		obj.transform.localPosition = meshData.Position;
-		obj.transform.localRotation = Quaternion.Euler(meshData.Rotation);
-		obj.transform.localScale = meshData.Scale;
+		if (meshData.Position != Vector3.zero)
+			obj.transform.localPosition = meshData.Position;
+		if (meshData.Rotation != Vector3.zero)
+			obj.transform.localRotation = Quaternion.Euler(meshData.Rotation);
+		if (meshData.Scale != Vector3.zero)
+			obj.transform.localScale = meshData.Scale;
 
 		Plugin.Logger.LogInfo($"after position get");
 
@@ -271,12 +283,21 @@ class LookRunePatch
 		}
 		else
 		{
-			if (meshData.Mesh == null || meshData.Mesh.vertexCount < 1)
+			Mesh mesh;
+			if (meshData.UseGlyphMesh)
 			{
-				Plugin.Logger.LogError("IsMeshACutout is false, but Mesh is empty - FIX! " + parentTransform.parent.name);
-				return null;
+				mesh = Glyph3DData.CombineGlyphsToMesh(glyphs, meshData.AdditionalOffsetBetweenGlyphs, areGlyphsVertical, meshData.GlyphPhraseAngle, meshData.TargetLength);
 			}
-			var mesh = UnityEngine.Object.Instantiate(meshData.Mesh);
+			else
+			{
+				if (meshData.Mesh == null || meshData.Mesh.vertexCount < 1)
+				{
+					Plugin.Logger.LogError("IsMeshACutout is false, but Mesh is empty - FIX! " + parentTransform.parent.name);
+					return null;
+				}
+				mesh = UnityEngine.Object.Instantiate(meshData.Mesh);
+			}
+
 			SetColors(mesh, meshData.Colors);
 			newFilter.sharedMesh = mesh;
 		}
