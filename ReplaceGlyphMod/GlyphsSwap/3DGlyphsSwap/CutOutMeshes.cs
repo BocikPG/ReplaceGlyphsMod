@@ -5,7 +5,9 @@ using ReplaceGlyphMod;
 using ReplaceGlyphMod.GlyphsMeshes;
 using UnityEngine;
 
-public static class CutOutMeshes
+namespace ReplaceGlyphMod.Glyphs3DSwap;
+
+internal static class CutOutMeshes
 {
 	private const float Z_STEP = 0.1f;
 	public const float PART_OF_GLYPH_SIZE_FOR_GAP = 1.3f;

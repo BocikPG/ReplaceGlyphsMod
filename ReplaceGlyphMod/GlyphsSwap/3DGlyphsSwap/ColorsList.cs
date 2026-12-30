@@ -6,7 +6,9 @@ using ReplaceGlyphMod.GlyphSwap;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-public class ColorsList
+namespace ReplaceGlyphMod.Glyphs3DSwap;
+
+internal class ColorsList
 {
 	//There are 32 colors in the pallette - depending on the 'r' value one is picked
 	public static readonly Color Devotee_Green = new(0f, 0f, 0f, 1);

@@ -8,9 +8,9 @@ using HarmonyLib;
 using ReplaceGlyphMod.GlyphsMeshes;
 using ReplaceGlyphMod.GlyphSwap;
 using UnityEngine;
-using static BackPlateMeshes;
 
-namespace ReplaceGlyphMod;
+
+namespace ReplaceGlyphMod.Glyphs3DSwap;
 
 [HarmonyPatch(typeof(LookRune), nameof(LookRune.Init))]
 class LookRunePatch
@@ -67,7 +67,7 @@ class LookRunePatch
 		Plugin.Logger.LogInfo($"LookRunePatch: Replaced mesh for {runes.Length} glyphs in language {runeLang}");
 	}
 
-	private static IEnumerator ApplyChangesBasedOnLocation(Transform transform, string sceneName, string parentObjName, string objName, List<Glyph3DData> glyphs, MeshFilter meshFilter, MeshRenderer meshRenderer)
+	internal static IEnumerator ApplyChangesBasedOnLocation(Transform transform, string sceneName, string parentObjName, string objName, List<Glyph3DData> glyphs, MeshFilter meshFilter, MeshRenderer meshRenderer)
 	{
 
 		GlyphTransformationsOnLocation transformations;
@@ -286,7 +286,7 @@ class LookRunePatch
 		meshRenderer.sharedMaterials = sharedMaterials;
 	}
 
-	private static void CopyMeshRendererSettings(MeshRenderer meshRendererOriginal, MeshRenderer meshRenderer)
+	internal static void CopyMeshRendererSettings(MeshRenderer meshRendererOriginal, MeshRenderer meshRenderer)
 	{
 		meshRenderer.material = meshRendererOriginal.material;
 		meshRenderer.materials = meshRendererOriginal.materials;

@@ -4,7 +4,9 @@ using HarmonyLib;
 using ReplaceGlyphMod.GlyphsMeshes;
 using UnityEngine;
 
-public static class BackPlateMeshes
+namespace ReplaceGlyphMod.Glyphs3DSwap;
+
+internal static class BackPlateMeshes
 {
 	public static readonly MeshData CardBackplateMesh = new MeshData
 	{
@@ -17,25 +19,11 @@ public static class BackPlateMeshes
 	public static readonly MeshData CarrefourBackplateMesh = new MeshData
 	{
 		Mesh = CreateQuadMesh(1f, 1f, 1f),
-		NameOfMaterialToAssign = "DecorsCombined", 
+		NameOfMaterialToAssign = "DecorsCombined",
 		Colors = SideColors.Uniform(ColorsList.Devotee_BrightYellow),
-		Scale = new(0.06f, 0.06f, 0.05f), 
+		Scale = new(0.06f, 0.06f, 0.05f),
 		Position = new(0.1243f, 0.1319f, -0.0312f)
 	};
-
-	public struct MeshData
-	{
-		public Mesh Mesh;               // used only if(IsMeshACutout == false)
-		public Glyph3DData CutoutBase;  // used only if(IsMeshACutout == true)
-		public bool IsMeshACutout;      // if yes then mesh is specialBase and glyphs are taken from current location
-		public string NameOfMaterialToAssign;
-		public SideColors Colors;
-		public Vector3 Position;
-		public Vector3 Rotation;
-		public Vector3 Scale;
-		public Vector3 offset;
-		public bool UseVisibleMeshRendererSettings;
-	}
 
 	public static Mesh CreateQuadMesh(float x, float y, float z = 0.01f)
 	{
@@ -140,4 +128,18 @@ public static class BackPlateMeshes
 		return _cubeMesh;
 
 	}
+}
+
+internal struct MeshData
+{
+	public Mesh Mesh;               // used only if(IsMeshACutout == false)
+	public Glyph3DData CutoutBase;  // used only if(IsMeshACutout == true)
+	public bool IsMeshACutout;      // if yes then mesh is specialBase and glyphs are taken from current location
+	public string NameOfMaterialToAssign;
+	public SideColors Colors;
+	public Vector3 Position;
+	public Vector3 Rotation;
+	public Vector3 Scale;
+	public Vector3 offset;
+	public bool UseVisibleMeshRendererSettings;
 }

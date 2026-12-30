@@ -1,9 +1,10 @@
 using System.Collections.Generic;
 using ReplaceGlyphMod.GlyphSwap;
 using UnityEngine;
-using static BackPlateMeshes;
 
-public static class Glyphs3DTransformationTable
+namespace ReplaceGlyphMod.Glyphs3DSwap;
+
+internal static class Glyphs3DTransformationTable
 {
 	public static readonly Dictionary<string, Dictionary<string, Dictionary<string, GlyphTransformationsOnLocation>>> Transformations = new()
 	{
@@ -569,7 +570,7 @@ public struct GlyphTransformationsOnLocation
 	public string NameOfMaterialToAssign;
 	public SideColors Colors;
 	public bool AreGlyphsVertical; // default false
-	public MeshData[] BackplateMesh;
+	internal MeshData[] BackplateMesh;
 	public bool DisableMeshRenderer;
 	public bool UseVisibleMeshRendererSettings;
 
@@ -583,7 +584,7 @@ public struct RelatedObjectTransformations
 	public Vector3 Scale;
 	public bool DisableMeshRenderer;
 	public bool UseVisibleMeshRendererSettings;
-	public MeshData[] MeshData;
+	internal MeshData[] MeshData;
 
 }
 

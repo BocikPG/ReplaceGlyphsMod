@@ -1,7 +1,7 @@
 using HarmonyLib;
 using UnityEngine;
 
-namespace ReplaceGlyphMod;
+namespace ReplaceGlyphMod.Glyphs3DSwap;
 
 [HarmonyPatch(typeof(CardsPuzzle), nameof(CardsPuzzle.StartInteraction))]
 class CardsPuzzleFix

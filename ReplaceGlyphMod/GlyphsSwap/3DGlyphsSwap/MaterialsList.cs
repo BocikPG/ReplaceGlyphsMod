@@ -6,7 +6,9 @@ using ReplaceGlyphMod.GlyphSwap;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-public class MaterialsList
+namespace ReplaceGlyphMod.Glyphs3DSwap;
+
+internal class MaterialsList
 {
 	private static Dictionary<string, MaterialSource> _materialsCache = new() {
 		{
