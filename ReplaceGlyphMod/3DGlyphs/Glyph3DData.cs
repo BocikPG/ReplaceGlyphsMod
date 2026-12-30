@@ -3,13 +3,16 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using ReplaceGlyphMod.GlyphPath;
+using ReplaceGlyphMod.Glyphs3DSwap;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 namespace ReplaceGlyphMod.GlyphsMeshes;
 
 [Serializable]
 public class Glyph3DData
 {
+	public const float PART_OF_GLYPH_SIZE_FOR_GAP = 1.3f;
 	public int GlyphID;
 	public LanguageType LangType;
 	public List<Region> Regions;
@@ -96,7 +99,7 @@ public class Glyph3DData
 		}
 	}
 
-	public static Mesh CombineGlyphsToMesh(List<Glyph3DData> glyphsToMerge, Vector3 additionalOffset, bool isVertical = false)
+	public static Mesh CombineGlyphsToMesh(List<Glyph3DData> glyphsToMerge, Vector3 additionalOffset, bool isVertical = false, float arcDegrees = 0f, float targetLength = 0)
 	{
 		if (glyphsToMerge.Count < 1)
 			return null;
@@ -105,19 +108,78 @@ public class Glyph3DData
 			return UnityEngine.Object.Instantiate(glyphsToMerge[0].Mesh);
 		}
 
-		CombineInstance[] toCombine = new CombineInstance[glyphsToMerge.Count];
+		var count = glyphsToMerge.Count;
+		var sizes = new float[count];
 
-		float cursor = 0;
-		for (int i = 0; i < glyphsToMerge.Count; i++)
+		for (int i = 0; i < count; i++)
 		{
 			var bounds = glyphsToMerge[i].Mesh.bounds;
-			float min = isVertical ? bounds.min.y : bounds.min.x;
-			float size = isVertical ? bounds.size.y : bounds.size.x;
+			sizes[i] = isVertical ? bounds.size.y : bounds.size.x;
+		}
+		float gap = isVertical ? additionalOffset.y : additionalOffset.x;
+		if (targetLength > 0f)
+		{
+			float withoutGaps = sizes[count - 1];
+			for (int i = 0; i < count - 1; i++)
+				withoutGaps += sizes[i] * PART_OF_GLYPH_SIZE_FOR_GAP;
 
-			toCombine[i].mesh = glyphsToMerge[i].Mesh;
-			toCombine[i].transform = Matrix4x4.Translate(isVertical ? new Vector3(0, cursor - min, 0) : new Vector3(cursor - min, 0, 0));
+			gap = (targetLength - withoutGaps) / (count - 1);
+		}
 
-			cursor += (isVertical ? additionalOffset.y : additionalOffset.x) + size * CutOutMeshes.PART_OF_GLYPH_SIZE_FOR_GAP;
+		var starts = new float[count];
+		float cursor = 0;
+		for (int i = 0; i < count; i++)
+		{
+			starts[i] = cursor;
+			cursor += gap + sizes[i] * PART_OF_GLYPH_SIZE_FOR_GAP;
+		}
+
+		CombineInstance[] toCombine = new CombineInstance[count];
+
+		arcDegrees = Mathf.Clamp(arcDegrees, -350f, 350f);
+
+		if (Mathf.Abs(arcDegrees) < 0.1f)
+		{
+			for (int i = 0; i < count; i++)
+			{
+				var bounds = glyphsToMerge[i].Mesh.bounds;
+				toCombine[i].mesh = glyphsToMerge[i].Mesh;
+				toCombine[i].transform = Matrix4x4.Translate(isVertical ? new Vector3(0, cursor - bounds.min.y, 0) : new Vector3(cursor - bounds.min.x, 0, 0));
+
+				cursor += (isVertical ? additionalOffset.y : additionalOffset.x) + (isVertical ? bounds.size.y : bounds.size.x) * PART_OF_GLYPH_SIZE_FOR_GAP;
+			}
+		}
+		else
+		{
+			float len = starts[count - 1] + sizes[count - 1];
+			float radius = len / (arcDegrees * Mathf.Deg2Rad);
+			Vector3 along = isVertical ? Vector3.up : Vector3.right;
+			Vector3 across = isVertical ? Vector3.left : Vector3.up;
+
+			float crossMin = float.MaxValue;
+			float crossMax = float.MinValue;
+			foreach (var glyph in glyphsToMerge)
+			{
+				var bounds = glyph.Mesh.bounds;
+				crossMin = Mathf.Min(crossMin, isVertical ? bounds.min.x : bounds.min.y);
+				crossMax = Mathf.Max(crossMin, isVertical ? bounds.max.x : bounds.max.y);
+			}
+			float crossRef = (crossMin + crossMax) * 0.5f;
+
+			for (int i = 0; i < count; i++)
+			{
+				var bounds = glyphsToMerge[i].Mesh.bounds;
+				float alongCenter = isVertical ? bounds.center.y : bounds.center.x;
+
+				float disFromMiddle = starts[i] + sizes[i] * 0.5f - len * 0.5f;
+				float theta = disFromMiddle / radius;
+
+				Vector3 pivot = along * alongCenter + across * crossRef;
+				Vector3 position = along * (radius * Mathf.Sin(theta) + len * 0.5f) + across * (radius * Mathf.Cos(theta) - radius);
+
+				toCombine[i].mesh = glyphsToMerge[i].Mesh;
+				toCombine[i].transform = Matrix4x4.TRS(position, Quaternion.Euler(0f, 0f, -theta * Mathf.Rad2Deg), Vector3.one) * Matrix4x4.Translate(-pivot);
+			}
 		}
 
 		var mesh = new Mesh();

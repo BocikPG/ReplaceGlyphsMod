@@ -33,6 +33,34 @@ internal static class Glyphs3DTransformationTable
 			}
 		},
 		{
+			"Tour", new Dictionary<string, Dictionary<string, GlyphTransformationsOnLocation>>()
+			{
+				{
+					"Piece", new Dictionary<string, GlyphTransformationsOnLocation>()
+					{
+						{
+							"runes_1", new GlyphTransformationsOnLocation {
+								Position = new Vector3(-0.0261f, 0f, 0.0284f), 
+								Rotation = new Vector3(270f, 86.76f, 0f),
+								Scale = new Vector3(0.12f, 0.12f, 0.02f), 
+								GlyphPhraseAngle = 130f,
+								TargetLength = 0.5f
+							}
+						},
+						{
+							"runes_2", new GlyphTransformationsOnLocation {
+								Position = new Vector3(0.0247f, 0f, -0.0299f),   
+								Rotation = new Vector3(270f, 271.5f, 0f),
+								Scale = new Vector3(0.12f, 0.12f, 0.02f), 
+								GlyphPhraseAngle = 130f,
+								TargetLength = 0.5f
+							}
+						}
+					}
+				},
+			}
+		},
+		{
 			"A03_ConduitsPorte", new Dictionary<string, Dictionary<string, GlyphTransformationsOnLocation>>()
 			{
 				{
@@ -573,6 +601,8 @@ public struct GlyphTransformationsOnLocation
 	internal MeshData[] BackplateMesh;
 	public bool DisableMeshRenderer;
 	public bool UseVisibleMeshRendererSettings;
+	public float GlyphPhraseAngle;
+	public float TargetLength;
 
 }
 

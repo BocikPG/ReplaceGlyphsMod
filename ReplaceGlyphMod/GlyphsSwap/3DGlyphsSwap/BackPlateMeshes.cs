@@ -142,4 +142,6 @@ internal struct MeshData
 	public Vector3 Scale;
 	public Vector3 offset;
 	public bool UseVisibleMeshRendererSettings;
+	public float GlyphPhraseAngle;
+	public float TargetLength;
 }

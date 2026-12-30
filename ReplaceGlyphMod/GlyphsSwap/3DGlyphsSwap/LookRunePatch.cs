@@ -82,7 +82,7 @@ class LookRunePatch
 			yield break;
 		}
 
-		var mesh = Glyph3DData.CombineGlyphsToMesh(glyphs, transformations.AdditionalOffsetBetweenGlyphs, transformations.AreGlyphsVertical);
+		var mesh = Glyph3DData.CombineGlyphsToMesh(glyphs, transformations.AdditionalOffsetBetweenGlyphs, transformations.AreGlyphsVertical, transformations.GlyphPhraseAngle, transformations.TargetLength);
 		SetColors(mesh, transformations.Colors);
 		meshFilter.sharedMesh = mesh;
 

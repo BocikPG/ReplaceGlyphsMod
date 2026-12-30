@@ -10,7 +10,6 @@ namespace ReplaceGlyphMod.Glyphs3DSwap;
 internal static class CutOutMeshes
 {
 	private const float Z_STEP = 0.1f;
-	public const float PART_OF_GLYPH_SIZE_FOR_GAP = 1.3f;
 
 	public static Mesh Create(Glyph3DData specialBase, List<Glyph3DData> glyphs, bool areGlyphsVertical)
 	{
@@ -22,10 +21,10 @@ internal static class CutOutMeshes
 		float maxPhraseSize = 0;
 		for (int i = 0; i < glyphs.Count; i++)
 		{
-			maxPhraseSize += (areGlyphsVertical ? glyphs[i].Mesh.bounds.size.y : glyphs[i].Mesh.bounds.size.x) * PART_OF_GLYPH_SIZE_FOR_GAP;
+			maxPhraseSize += (areGlyphsVertical ? glyphs[i].Mesh.bounds.size.y : glyphs[i].Mesh.bounds.size.x) * Glyph3DData.PART_OF_GLYPH_SIZE_FOR_GAP;
 		}
 
-		maxPhraseSize -= (areGlyphsVertical ? glyphs[glyphs.Count -1].Mesh.bounds.size.y : glyphs[glyphs.Count -1].Mesh.bounds.size.x) * (PART_OF_GLYPH_SIZE_FOR_GAP - 1f);
+		maxPhraseSize -= (areGlyphsVertical ? glyphs[glyphs.Count -1].Mesh.bounds.size.y : glyphs[glyphs.Count -1].Mesh.bounds.size.x) * (Glyph3DData.PART_OF_GLYPH_SIZE_FOR_GAP - 1f);
 
 		float cursor = 0;
 		cursor = (areGlyphsVertical ? center.y : center.x) - maxPhraseSize * 0.5f;
@@ -48,7 +47,7 @@ internal static class CutOutMeshes
 
 			}
 
-			cursor += (areGlyphsVertical ? bounds.size.y : bounds.size.x) * PART_OF_GLYPH_SIZE_FOR_GAP;
+			cursor += (areGlyphsVertical ? bounds.size.y : bounds.size.x) * Glyph3DData.PART_OF_GLYPH_SIZE_FOR_GAP;
 		}
 
 		Glyph3DCreateVertData.Tessellate(glyphData.Regions, WindingRule.EvenOdd);

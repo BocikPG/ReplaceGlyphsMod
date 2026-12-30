@@ -4,6 +4,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using ReplaceGlyphMod.GlyphPath;
+using ReplaceGlyphMod.Glyphs3DSwap;
 using ReplaceGlyphMod.GlyphsMeshes;
 using UnityEngine;
 
@@ -46,6 +47,8 @@ public class GlyphHandler : MonoBehaviour
 
         Create3DGlyphsStorage();
         CreateSpecialShapesStorage();
+
+        SwapInventoryRunes();
 
     }
 
@@ -107,6 +110,17 @@ public class GlyphHandler : MonoBehaviour
         }
 
         return list;
+    }
+
+    private void SwapInventoryRunes()
+    {
+        var scene = UnityEngine.SceneManagement.SceneManager.GetSceneByName("Tour");
+        var lookRunes = new List<InventoryLookRune>();
+
+        foreach(var root in scene.GetRootGameObjects())
+            lookRunes.AddRange(root.GetComponentsInChildren<InventoryLookRune>(true));
+
+        InventoryLookRuneSwap.Swap(lookRunes);
     }
 
 }
